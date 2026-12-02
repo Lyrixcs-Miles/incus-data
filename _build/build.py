@@ -1592,6 +1592,9 @@ def build_thank_you():
     emit(cur, layout(cur, "Thank you • Incus Data", body), sitemap=False)
 
 
+BASE_404_SCRIPT = '<script>(function(){var h=location.hostname,s=location.pathname.split("/")[1];var b=(/\\.github\\.io$/.test(h)&&s)?"/"+s+"/":"/";document.write(\'<base href="\'+b+\'">\');document.addEventListener("DOMContentLoaded",function(){var u=location.href.split("#")[0];document.querySelectorAll(\'a[href^="#"]\').forEach(function(a){a.href=u+a.getAttribute("href");});});})();</script>'
+
+
 def build_404():
     cur = "404.html"
     body = section_top(cur, "Page Not Found", [("404", None)]) + """
@@ -1600,12 +1603,12 @@ def build_404():
 			<div class="row">
 			  <div class="col-lg-12 col-sm-12 col-xs-12 text-center">
 					<div class="error_page">
-						<img src="/assets/img/404.svg" class="img-fluid" alt="404 error" />
+						<img src="assets/img/404.svg" class="img-fluid" alt="404 error" />
 						<h2>Oops! We can't find that page</h2>
 						<p>The page may have moved when we updated our website. Try the course list, or get in touch and we'll help you find what you need.</p>
 						<div class="home_btn">
-							<a href="/" class="btn_one">Back to Home</a>
-							<a href="/courses" class="btn_one btn_outline">Browse courses</a>
+							<a href="index.html" class="btn_one">Back to Home</a>
+							<a href="courses.html" class="btn_one btn_outline">Browse courses</a>
 						</div>
 					</div>
 			  </div>
@@ -1613,9 +1616,10 @@ def build_404():
 		</div>
 	</section>
 """
-    # 404 is served from any URL depth, so it uses root-absolute asset links
+    # 404 is served from any URL depth: links stay root-relative and a <base> is set at
+    # runtime ("/<repo>/" on GitHub Pages project sites, "/" everywhere else).
     html = layout(cur, "Page not found • Incus Data", body)
-    html = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:)([^"]+)"', r'\1="/\2"', html)
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n\t\t' + BASE_404_SCRIPT, 1)
     emit(cur, html, sitemap=False)
 
 
