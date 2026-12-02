@@ -557,3 +557,12 @@
 	.m_more_btn::after { content: "↓"; font-size: 13px; }
 	.overview > p br { display: none; }
 }
+
+/* hero badge sits beside the illustration on phones (not over it) */
+@media only screen and (max-width: 575px) {
+	.incus_hero .hero-text-img { display: flex !important; align-items: center; justify-content: center; gap: 12px; max-width: none; }
+	.incus_hero .hero-text-img img { height: 180px; flex: 0 1 auto; min-width: 0; margin: 0; }
+	.incus_hero .home_ps { position: static !important; flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 14px; }
+	.incus_hero .home_ps h2 { font-size: 24px; }
+	.incus_hero .home_ps p { max-width: 86px; }
+}
