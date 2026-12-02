@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="In part 4 of the series on Java modularity, we look at the concept of services. We can use the module system to specify the service interface, service implementation and service client.">
+		<!-- SITE TITLE -->
+		<title>Java Modularity Part 4 - Services • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/java-modularity-part-4">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Java Modularity Part 4 - Services • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="In part 4 of the series on Java modularity, we look at the concept of services. We can use the module system to specify the service interface, service implementation and service client.">
+		<meta property="og:url" content="https://incusdata.com/blog/java-modularity-part-4">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/java-modularity.png">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Java Modularity Part 4 – Services</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Java Modularity Part 4 – Services</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/java-modularity.png" class="img-fluid" alt="Java modularity" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 10 May 2021</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a></span></div>
+						<div class="arti_content incus-content">
+<p>Last week we looked at the <code>exports</code> and <code>requires</code> directives in more detail. This week we’ll cover services contained in modules. These are specified with the <code>uses</code> and <code>provides</code> directives.</p>
+<p>If you missed the previous posts in this sequence, you can find them here:</p>
+<ul>
+<li><a href="java-modularity-part-1.html">Java Modularity Part 1 – Introduction</a></li>
+<li><a href="java-modularity-part-2.html">Java Modularity Part 2 – Keywords and Descriptors</a></li>
+<li><a href="java-modularity-part-3.html">Java Modularity Part 3 – Requires and Exports</a></li>
+</ul>
+<h2>Services</h2>
+<p>A service is a class or application that provides some functionality to an application that calls it.</p>
+<p>We can have different service implementations available, and allow our application to choose the most appropriate one at runtime.</p>
+<p>We create the service by defining the interface. We then create the classes that implement that interface. These classes are called <em>service providers</em>. The application can use a <em>loader</em> to locate and load service providers as needed.</p>
+<p>Our application code refers to the service only by its interface, not by the specific service providers. The service providers are deployed in the runtime environment. Our application chooses the most appropriate service provider it needs at that time.</p>
+<p>When we define the service interface, we should conform to the <em>Interface Segregation Principle</em> (ISP) which says that an interface should be as small and cohesive as possible. We create narrow interfaces which are specific to one purpose.</p>
+<p>Here’s a simple example of a service interface:</p>
+<pre><code>package com.incusdata.helloservice;
+public interface HelloService {
+   public String hello(String name);
+}
+</code></pre>
+<p>We then create one or more implementation classes, such as:</p>
+<pre><code>public class EnglishHelloServiceImpl implements HelloService {
+   public String hello(String name) { 
+      return "Hello " + name;
+   }
+}
+public class ZuluHelloServiceImpl implements HelloService {
+   public String hello(String name) { 
+      return "Sawubona " + name;
+   }
+}
+</code></pre>
+<h2>ServiceLoaders</h2>
+<p>Since Java 1.6, we can easily load different service provider implementations by using the <code>java.util.ServiceLoader</code> class.</p>
+<p>Here is a portion of application code that selects the most appropriate service provider from those available:</p>
+<pre><code>Iterable services = ServiceLoader.load(HelloService.class);
+HelloService helloService;
+for (HelloService hs : services) {
+    if (...) {  // some logic to choose the most appropriate provider
+        helloService = hs;
+        // use the selected service object here
+        ...
+    }
+}
+</code></pre>
+<h2>Services as part of Java Modularity</h2>
+<p>Up to Java 9, we specified the service providers in text files in the <code>META-INF/services</code> directory of the <code>JAR</code> file containing the implementation classes.</p>
+<p>From Java 9, we can use the module system to do this. Instead of text files, we use module descriptors.</p>
+<p>We will have the following three components:</p>
+<ul>
+<li>The <em>service interface</em> is usually in a service interface module.</li>
+<li>The <em>service implementations</em> are provided by separate modules. These implementations are not in the service interface module. Usually each service implementation module will contain a single service implementation.</li>
+<li>The <em>service client</em> will use the service interface module to code against the service interface. It doesn’t know exactly which module will implement the service. The service providers are discovered at runtime depending on which service implementation modules are available on the Java module path.</li>
+</ul>
+<h2>Service Interface Module</h2>
+<p>The service interface module is just a normal Java module that exports the package containing the service interface.</p>
+<p>Let’s place the previous <code>HelloService</code> interface in a module. Here the <code>com.incusdata.helloservice</code> module exports the <code>com.incusdata.helloservice</code> package:</p>
+<pre><code>module com.incusdata.helloservice {
+   exports com.incusdata.helloservice;
+}
+</code></pre>
+<h2>Service Implementation Module</h2>
+<p>To create a Java module that implements a service interface, we must:</p>
+<ul>
+<li>Specify that the service interface module is required.</li>
+<li>Implement the service interface with a concrete Java class.</li>
+<li>Specify the service implementation class in the module descriptor.</li>
+</ul>
+<p>Let’s create a service implementation module for the <code>HelloService</code> interface. We hadn’t shown a package in the previous implementation code. Let’s assume the service provider class is in the <code>com.acme.myservice</code> package. Our module descriptor would contain the following:</p>
+<pre><code>module com.acme.myservice {
+   requires com.incusdata.helloservice;
+   provides com.incusdata.helloservice.HelloService with
+      com.acme.myservice.EnglishHelloServiceImpl;
+}
+</code></pre>
+<p>The module descriptor firstly <code>requires</code> the service interface module. Then it <code>provides</code> an implementation for the <code>com.incusdata.helloservice.HelloService</code> interface with the class <code>com.acme.myservice.EnglishHelloServiceImpl</code>.</p>
+<h2>Service Client Module</h2>
+<p>Once we have a service interface module and one or more service implementation modules, we can create a service client module that uses the service.</p>
+<p>To use the service, the client module must specify that it <code>uses</code> the service, as follows:</p>
+<pre><code>module com.incusdata.client {
+   requires com.incusdata.helloservice;
+   uses     com.incusdata.helloservice.HelloService;
+}
+</code></pre>
+<p>The client module descriptor also requires the <code>com.incusdata.helloservice</code> module which contains the service interface. Only the service interface module is required. The service implementation modules are looked up at runtime.</p>
+<p>We decide what service implementation to use when loading/running the application. We do this by putting the service implementation module(s) into the module path. The service interface and client modules are then decoupled from the service implementation modules.</p>
+<p>The service client module can look up a service provider implementation at runtime with the same code as before:</p>
+<pre><code>Iterable services = ServiceLoader.load(HelloService.class);
+...
+</code></pre>
+<p>The returned <code>Iterator</code> contains a list of all <code>HelloService</code> implementations found in the modules found on the module path. The application can then iterate through the service implementations to find the one it wants to use.</p>
+<h2>What’s Next?</h2>
+<p>In <a href="java-modularity-part-5.html">the next post</a>, we’ll look at how reflection works with modules.</p>
+<p>Did this help? Please share your thoughts and comments.</p>
+<p><a class="btn_one" href="../contact.html">Get a Java tip every week</a></p>
+						</div>
+						<div class="post_tags tag"><span>Java programming</span><span>modularity</span><span>module</span><span>services</span><span>tip</span></div>
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-modularity-part-4" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-modularity-part-4" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-modularity-part-4&amp;text=Java%20Modularity%20Part%204%20%E2%80%93%20Services" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Java%20Modularity%20Part%204%20%E2%80%93%20Services%20https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-modularity-part-4" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="tools-skills-and-excuses.html"><small>&laquo; Previous post</small><br>Tools, Skills and Excuses</a></div>
+						<div class="col-6 text-end"><a href="password-hygiene-and-my-word-of-the-week.html"><small>Next post &raquo;</small><br>Password hygiene and my word of the week</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

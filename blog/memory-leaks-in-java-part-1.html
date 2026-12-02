@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="Computer memory is a vital and scarce resource. So programmers must manage memory with care. Memory leaks can block file resources, reduce memory availability and degrade system performance. Lewis looks at some of the causes of memory leaks in Java.">
+		<!-- SITE TITLE -->
+		<title>Memory Leaks in Java - Part 1 • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/memory-leaks-in-java-part-1">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Memory Leaks in Java - Part 1 • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="Computer memory is a vital and scarce resource. So programmers must manage memory with care. Memory leaks can block file resources, reduce memory availability and degrade system performance. Lewis looks at some of the causes of memory leaks in Java.">
+		<meta property="og:url" content="https://incusdata.com/blog/memory-leaks-in-java-part-1">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/memory-leak.webp">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Memory Leaks in Java – Part 1</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Memory Leaks in Java – Part 1</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/memory-leak.webp" class="img-fluid" alt="Memory leaks in Java - stylized image of a man at a huge dripping tap with a bucket to one side" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 11 Apr 2023</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a></span></div>
+						<div class="arti_content incus-content">
+<h2>Background</h2>
+<p>The Java Virtual Machine(JVM) provides a runtime environment for our Java code. The JVM has two primary functions:</p>
+<ul>
+<li>It allows Java programs to run on any device in a platform independent manner. It does this by converting the compiled Java bytecodes into native machine code.</li>
+<li>It manages and optimizes program memory.</li>
+</ul>
+<p>The JVM memory manager creates different memory pools at runtime. The most important pools are the <em>stack</em> and the <em>heap</em>.</p>
+<ul>
+<li>The stack is used for temporary storage of local variables and parameters. These are small data types such as primitives and object reference data types. </li>
+<li>The heap is used to store actual object instances, which can be of any size.</li>
+</ul>
+<h2>Memory Leaks</h2>
+<p>In every programming language, memory is a vital and scarce resource. So we, as programmers, must manage memory with care. We need to be thoughtful about the allocation and deallocation of memory. If we don’t manage memory properly, it can result in <em>memory leaks</em>.</p>
+<p>As a Java application runs, it creates objects on the heap. When the objects are no longer in use, the garbage collector removes them from the heap. This then frees memory preventing leaks. </p>
+<p>The garbage collector cannot remove objects if  other objects still reference them. </p>
+<p>A memory leak occurs when a program unintentionally refers to object that it no longer needs. This is usually due to logical coding errors. These object references stop the garbage collector from disposing of the objects. </p>
+<p>As a result, the application consumes more and more resources as it runs. This eventually leads to a fatal <code>OutOfMemoryError</code>.</p>
+<p>To refresh your memory about garbage collection, see the blog post on <a href="the-garbage-collector-in-java.html">garbage collection</a>.</p>
+<h2>Symptoms of Memory Leaks</h2>
+<p>Memory leaks are bad! They can block file resources, reduce memory availability and degrade system performance.</p>
+<p>How do we know if our application has any memory leaks? At first, our application will run as fast as expected, but its performance will start to slow down over time. It should work well on small data sets. As the size of the data sets increase, we will experience performance issues.</p>
+<p>If we watch the JVM memory usage, we’ll see an ever-increasing usage of old/perm-generation memory in the JVM. After that, we’ll get unexpected crashes with fatal <code>OutOfMemoryError</code> heap errors.</p>
+<h2>Causes of Memory Leaks</h2>
+<p>Many different coding issues can cause memory leaks. Let’s look at three:</p>
+<ul>
+<li>The use of large static fields.</li>
+<li>Incorrect or missing <code>equals()</code> and <code>hashCode()</code> implementations. </li>
+<li>Unclosed file resources. </li>
+</ul>
+<p>The lifetime of static variables is usually the same as the lifetime of the running application.  They live as long as the program runs unless we explicitly set them to <code>null</code>. Forgetting to do this can cause memory leaks.</p>
+<p>Incorrect <code>equals()</code> and <code>hashCode()</code> implementations can cause memory leaks. A common problem is if we put objects that are missing their <code>hashCode()</code> or <code>equals()</code> methods into a hash table. Memory leaks can occur when we put duplicate objects into the hash table. The table will keep on growing as we add duplicate objects. With correct <code>hashCode()</code> and <code>equals()</code> methods, the table will reject these duplicates. </p>
+<p>If we forget to close file resources after we use them, the application will run out of open file handles. It will then start consuming more memory. We should use the try-with-resources statement when working with files. This will ensure that any opened resources are automatically closed.</p>
+<p>Other common causes for memory leaks are:</p>
+<ul>
+<li>The creation of very large objects.</li>
+<li>The use of anonymous classes.</li>
+<li>The use of finalizers.</li>
+<li>Lots of large session objects in a web application.</li>
+<li>Insertion without deletion into <code>Collection</code> objects.  This happens when we forget to remove objects from the collection even though we don’t need them any more. The garbage collector can’t remove these objects, because they’re still being referenced.</li>
+<li>Unbounded caches.</li>
+<li>Listener methods that aren’t invoked.</li>
+</ul>
+<h2>Detecting and Fixing Memory Leaks</h2>
+<p>Detecting memory leaks can be difficult. During development we can use static code analysers. These tools can check for potential leaks. They can’t catch all the issues because we only get memory leaks while the application is running.</p>
+<p>To find memory leaks, we can use a variety of runtime tools to help identify the source of the leak. Once we’ve found the code causing the leak, only then we can fix it. Three common detection techniques are:</p>
+<ul>
+<li>Using profilers.</li>
+<li>Enabling verbose JVM garbage collection messages.</li>
+<li>Analysing heap dumps.</li>
+</ul>
+<p>Profilers watch Java bytecode constructs and operations at the JVM level. This includes object creation, iterative executions, method executions, thread executions, and garbage collections. </p>
+<p>Java profilers give us a comprehensive set of data we can use to trace our coding mistakes. Profilers help us find memory leaks, thread problems and  performance slowdowns. Profiling tools give us a fine-grained analysis of every problem, and an idea of how to solve them. Running a profiler and acting on the results can lead to a more stable and scalable application. </p>
+<h2>Conclusion</h2>
+<p>In the next few posts, we’ll look at some of the causes of memory leaks and their solutions in more detail. We’ll look at some of the tools we can use to identify leaks.</p>
+<p>Please share your thoughts, questions and comments.</p>
+<p>Stay safe and keep learning!</p>
+<p><a class="btn_one" href="../contact.html">Get a Java tip every week</a></p>
+						</div>
+						
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fmemory-leaks-in-java-part-1" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fmemory-leaks-in-java-part-1" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fmemory-leaks-in-java-part-1&amp;text=Memory%20Leaks%20in%20Java%20%E2%80%93%20Part%201" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Memory%20Leaks%20in%20Java%20%E2%80%93%20Part%201%20https%3A%2F%2Fincusdata.com%2Fblog%2Fmemory-leaks-in-java-part-1" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="coding-matters-cats-take-over-chatgpt.html"><small>&laquo; Previous post</small><br>Coding matters: Cats take over ChatGPT</a></div>
+						<div class="col-6 text-end"><a href="coding-matter-the-good-the-bad-and-the-ugly.html"><small>Next post &raquo;</small><br>Coding matters: The good, the bad and the ugly</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

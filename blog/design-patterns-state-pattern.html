@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="The state pattern is a design pattern hat allows an object to alter its behaviour when its internal state changes.">
+		<!-- SITE TITLE -->
+		<title>Your Guide to Design Patterns - State Pattern • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/design-patterns-state-pattern">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Your Guide to Design Patterns - State Pattern • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="The state pattern is a design pattern hat allows an object to alter its behaviour when its internal state changes.">
+		<meta property="og:url" content="https://incusdata.com/blog/design-patterns-state-pattern">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/design-pattern-state-pattern.png">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Your Guide to Design Patterns – State Pattern</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Your Guide to Design Patterns – State Pattern</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/design-pattern-state-pattern.png" class="img-fluid" alt="Design Patterns State Pattern" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 10 Oct 2021</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a></span></div>
+						<div class="arti_content incus-content">
+<p>This week we’ll continue our exploration of design patterns and look at a commonly used behavioural pattern, the <em>State</em> pattern.</p>
+<h2>The State Pattern</h2>
+<p>The Gang of Four book defines the State pattern as follows:</p>
+<p><em>“Allow an object to alter its behaviour when its internal state changes. The object will appear to change its class.”</em></p>
+<h2>State Design Pattern</h2>
+<p>Think of a zone controller for a home irrigation system. It would have a number of states: disabled, enabled, idle, checking (for moisture level) and watering (the sprinklers are on). The <code>ZoneController</code> would move through a number of states as events get triggered in the system. Its behaviour is dependent on its current state. How would we actually implement those states in code?</p>
+<p>State machines are usually implemented with lots of conditional statements (<code>if..else</code> or <code>switch..case</code>) that select the appropriate behaviour depending on the current state of the object. Usually, this “state” is just a set of values of the object’s fields.</p>
+<p>We can handle these different states inside the <code>ZoneController</code> by <code>boolean</code> flags representing each state. Handling the combinations of flags can become difficult when we are developing, modifying or maintaining the code. Any later use case or logic changes will cause changes to the conditional statements, often in many places in the code.</p>
+<p>A better solution is to use the <em>State design pattern</em>. The state pattern defines a <em>context</em> class which is the <code>ZoneController</code> in this case. The context doesn’t implement the state logic internally, but rather delegates all the state-related work to a state object. We create new classes for each of the possible states of the context, and encapsulate the state-specific behaviours in these classes. We swap in an object of the correct state when the state changes.</p>
+<p>The context stores a reference to a state object that represents its current state. As the states change, we replace the active state object with another object that represents the new state. All state classes implement the same interface so the context can use them interchangeably.</p>
+<p>Requests that are state-dependent are forwarded to the current state object. Requests that are independent of state are handled directly in the context. Either the context or the concrete state objects are responsible for transitioning from one state to another.</p>
+<h2>Example Code</h2>
+<p>Back in our first person shooter game, we’ve decided that players should be able to buy <code>Robot</code> assistants that will help carry weapons and other supplies. A <code>Robot</code> will even be able to fight alongside the player if they’re not overloaded with supplies. This will be an upgrade option in a more advanced level of the game.</p>
+<p>These <code>Robot</code> assistants will be battery powered, so they will have to be charged occasionally. Nuclear powered robots would be a nice option, but if their reactors are damaged they could explode, wreaking havoc on the game.</p>
+<p>We can imagine that the <code>Robot</code> could be in a number of states: idle, charging, following, carrying, fighting, etc. We could model these states with a number of conditional statements (<code>if..else</code> or <code>switch..case</code>) that select the appropriate behaviour depending on the current state of the <code>Robot</code>.</p>
+<pre><code>public class Robot {
+   // fields for states
+   private boolean isIdle;
+   private boolean isCharging;
+   private boolean isCarrying;
+   private boolean isFighting;
+   // methods with lots of clumsy conditional statements
+} // end of class</code></pre>
+<p>As we’ve previously mentioned, this becomes very clumsy and difficult to modify and maintain.</p>
+<p>Let’s rather model the states as a separate class.</p>
+<pre><code>public abstract class RobotState {
+   // default behaviour for all methods is to signal an error.
+   public void idle  (Robot robot) { error(); }
+   public void charge(Robot robot) { error(); }
+   public void carry (Robot robot) { error(); }
+   public void fight (Robot robot) { error(); }
+   private void error() {
+      // some error signalling 
+   }
+} // end of class
+</code></pre>
+<p>The <code>Robot</code> class now becomes simpler with no conditional code. All state logic is delegated to the state objects.</p>
+<pre><code>class Robot {
+   // field for state
+   private RobotState state;
+   public Robot() {
+      state = new IdleState();
+   }
+    // methods with default behaviour
+   public void idle() {
+      state.idle(this);
+   }
+   public void charge() {
+      state.charge(this);
+   }
+   public void carry() {
+      state.carry(this);
+   }
+   public void fight() {
+      state.fight(this);
+   }
+   // package visibility so only classes in the 
+   // same package can trigger a state change.
+   void changeState(RobotState state) {
+      this.state = state;
+   }
+} // end of class</code></pre>
+<p>The conditional statements to check whether the <code>Robot</code> can move from one state to another will be done in the specific concrete <code>RobotState</code> classes. The <code>IdleState</code> class follows:</p>
+<pre><code>public class IdleState extends RobotState {
+   public void idle(Robot robot) {
+      System.out.println("Already idling");
+   }
+   public void charge(Robot robot) {
+      System.out.println("Moving to charge state...");
+      robot.changeState(new ChargeState());
+   }
+   public void carry(Robot robot) {
+      System.out.println("Moving to carry state...");
+      robot.changeState(new CarryState());
+   }
+   public void fight(Robot robot) {
+      System.out.println("Moving to fight state...");
+      robot.changeState(new FightState());
+   }
+} // end of class</code></pre>
+<h2>State Transitions</h2>
+<p>We need to think about which class should be responsible for state transitions. Should it be the context class (the <code>Robot</code> in this example) or the actual state objects (<code>IdleState</code>, <code>ChargeState</code>, etc.)?</p>
+<ul>
+<li>If the state transitions are independent of each other, then we would make the context responsible for state transitions.</li>
+<li>If state transitions occur when events are received in other states, then we should put the state transition logic in the state objects themselves. The individual state objects (subclasses of <code>RobotState</code>) are responsible for state transitions.</li>
+</ul>
+<p>The coupling between state objects is increased if they have the responsibility for the state transitions. The previous state must know about the next state. However, this usually results in code that is easier to understand and maintain.</p>
+<h3>State Pattern vs Strategy Pattern</h3>
+<p>The class structure of the State pattern and the Strategy pattern are identical. The key difference is intent; the patterns have different intents. The intent of the State pattern is to allow an object to change its behaviour when its internal state changes. The intent of the Strategy pattern is to encapsulate different algorithms and make them interchangeable.</p>
+<p>Another difference between the two patterns is that a strategy is normally chosen once at instantiation time and is used for the duration of the application, while states are changed regularly during the running of an application. In the State pattern, the particular states are often aware of each other and they can initiate transitions from one state to another, while strategies almost never know about each other.</p>
+<p>The State pattern implies a Strategy that changes frequently over time. Strategy sets an object’s behaviour at construction time.</p>
+<h3>Pros and Cons</h3>
+<p>Using the State pattern has a lot of benefits:</p>
+<ul>
+<li>It follows the Single Responsibility principle. We model each individual state as a separate class with its own responsibility.</li>
+<li>It conforms to the Open-Closed principle. We can create new state classes without changing any of the existing state classes or the context itself, as long as those classes all implement the same interface.</li>
+<li>It simplifies the code of the context class by removing complicated state machine conditional statements.</li>
+</ul>
+<p>However, using the pattern can be overkill if a state machine has only a few states or the states rarely change.</p>
+<h2>What’s next?</h2>
+<p>In the weeks ahead, we’ll continue examining some of the more useful design patterns. Stay tuned!</p>
+<p>As always, please share your comments and questions.</p>
+<p><a class="btn_one" href="../contact.html">Get a Java tip every week</a></p>
+						</div>
+						<div class="post_tags tag"><span>design patterns</span><span>design principles</span><span>open-closed principle</span><span>single responsibility principle</span><span>state pattern</span><span>strategy pattern</span></div>
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-state-pattern" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-state-pattern" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-state-pattern&amp;text=Your%20Guide%20to%20Design%20Patterns%20%E2%80%93%20State%20Pattern" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Your%20Guide%20to%20Design%20Patterns%20%E2%80%93%20State%20Pattern%20https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-state-pattern" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="checklist-charley-horse.html"><small>&laquo; Previous post</small><br>Checklist Charley Horse</a></div>
+						<div class="col-6 text-end"><a href="the-ghost-in-the-electronics.html"><small>Next post &raquo;</small><br>The Ghost in the Electronics</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

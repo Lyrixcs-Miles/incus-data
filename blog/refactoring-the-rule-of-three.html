@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="The rule of three is a simple code refactoring rule. Refactoring is a disciplined way to improve existing code by changing its internal structure without changing its external behaviour.">
+		<!-- SITE TITLE -->
+		<title>Refactoring and The Rule of Three • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/refactoring-the-rule-of-three">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Refactoring and The Rule of Three • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="The rule of three is a simple code refactoring rule. Refactoring is a disciplined way to improve existing code by changing its internal structure without changing its external behaviour.">
+		<meta property="og:url" content="https://incusdata.com/blog/refactoring-the-rule-of-three">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/refactoring-rule-of-3.webp">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Refactoring and The Rule of Three</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Refactoring and The Rule of Three</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/refactoring-rule-of-3.webp" class="img-fluid" alt="Refactoring and the rule of three" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 02 Aug 2023</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a></span></div>
+						<div class="arti_content incus-content">
+<p>This week we look at a simple refactoring rule called the <em>“Rule of Three”</em>. We’ll also see how it relates to some other well-known programming rules.</p>
+<p>Things structured in threes is a very common theme. There are children’s stories like the Three Little Pigs, Three Billy Goats Gruff, and Goldilocks and the Three Bears. The Rice Krispies marketing slogan is <em>“Snap, Crackle and Pop”</em>. There were the three wise monkeys <em>“See no evil, Hear no evil and Speak no evil”</em>. We’ve all heard the expression <em>“Early to bed and early to rise makes a man healthy, wealthy and wise”</em>. The Olympic motto is <em>“Faster, Higher, Stronger”</em>. When writing a story, we must have a beginning, a middle and an end. Three is an important number in both religion and numerology. </p>
+<p>There are a lot more rule-of-three lists out there. See the <a href="https://en.wikipedia.org/wiki/Rule_of_three" rel="noopener" target="_blank">Wikipedia Rule of Three disambiguation page</a> for an interesting selection.</p>
+<h2>Refactoring And The Rule of Three</h2>
+<p>Refactoring is a disciplined way of restructuring existing code by changing its internal structure without changing its external behaviour. It helps us to redesign and rewrite our code to make it better, simpler and easier to maintain.</p>
+<p>The <em>“Rule of Three”</em> is a simple code refactoring rule of thumb. It can help us decide when we should refactor similar pieces of code. The rule states that we don’t need to worry about refactoring if we only have two pieces of similar code. When we have three or more pieces, then we should refactor the code. When there are only two copies, refactoring may or may not be worth the cost and effort. When there are three copies, the cost of refactoring will be less than the cost of maintenance. </p>
+<p>The rule was popularised by Martin Fowler in his book <em>“Refactoring: Improving the Design of Existing Code”</em>. He attributed the rule to Don Roberts, one of the book’s contributors.</p>
+<h2>A Refactoring Example</h2>
+<p>Let’s say we have a client who wants us to develop a software system to keep track of all the programmers in their company. The first class we’ll identify is the <code>Programmer</code> class. We’ll start designing the system with that class in mind. However, our client soon changes the scope of the project to include the secretaries. No problem, we can copy and paste the code from the <code>Programmer</code> class to a new <code>Secretary</code> class, make a few small changes and we’re back on track.</p>
+<p>It’s obvious that there are a lot of similarities between these two classes. A number of attributes and behaviours are shared. Both the <code>Programmer</code> and the <code>Secretary</code> have first names, surnames, dates of birth, employee numbers, genders, salaries, etc. They both fill out time sheets, drink coffee, apply for leave. But there are behavioural differences: a programmer programs, while a secretary types and does administrative tasks. </p>
+<p>Should we refactor our code at this stage? We obviously want to avoid code duplication.</p>
+<h2>Code Duplication</h2>
+<p>When programming, code duplication leads to many problems. It makes the code harder to maintain. When the logic in a duplicated piece of code changes, it needs to be changed everywhere it’s used. If we miss just one spot, there can be serious consequences.</p>
+<p>However, it’s difficult to decide on the most appropriate design if we only have one or two classes (such as the <code>Programmer</code> and the <code>Secretary</code>). Refactoring too early increases the risk of choosing the wrong design abstractions. This could result in even worse code when new requirements are added to the project. This will eventually force us to refactor the code yet again.</p>
+<h2>Adding Another Class</h2>
+<p>Imagine that our client extends the scope of the system with an extra requirement. We now need to model and track managers. That should be easy. Do what we did before: copy, paste and change some code, and we have a new <code>Manager</code> class.</p>
+<p>But wait, now we have three very similar classes. This potentially adds a lot of maintenance issues. Now would be a good idea to revisit our design. </p>
+<p>We’d like to extract the common elements from our three classes, and move them into a common base class from which all three can inherit. Thinking about what a programmer, a secretary and a manager actually are, we realise that all three are employees. Thus we can create an <code>Employee</code> class which contains the common elements. This will become the base class (superclass) for the three original classes.</p>
+<p>Our class design now looks better. We’ve extracted the common attributes and behaviours, and localised them in one base class. This is much better from the perspective of code maintenance and quality. The only coding we have to do in the <code>Manager</code>, <code>Programmer</code> and <code>Secretary</code> classes is what distinguishes them from each other. These will be the separate <code>manage()</code>, <code>program()</code> and <code>type()</code> methods.</p>
+<h2>DRY vs WET</h2>
+<p><em>“Don’t Repeat Yourself”</em> (DRY) is a principle of software development aimed at reducing code duplication. We replace any duplicated code that is likely to change with an abstraction that is less likely to change. We can use class inheritance which avoids the code duplication in the first place.</p>
+<p>The opposite of DRY is WET. This acronym can stand for either <em>we enjoy typing</em>, <em>write everything twice</em> or <em>waste everyone’s time</em>. We often find WET solutions in multi-tiered/web applications. A programmer might have duplicated data validation code in a number of places: the HTML page, the business logic, the database queries, etc. A DRY approach tries to reduce or remove the repeated code by using a better design.</p>
+<h2>AHA and YAGNI</h2>
+<p>Another approach to class design is the AHA principle. AHA stands for <em>“Avoid Hasty Abstractions”</em>. This was described by Kent C. Dodds as optimizing for change first, and avoiding premature optimization. This was influenced by Sandi Metz’s idea of <em>“prefer duplication over the wrong abstraction”</em>.</p>
+<p>Instead of starting with an abstraction, or abstracting (redesigning) when we reach a specific number of duplications, we can create more flexible, robust software if abstraction is done only when it is needed, and we know how the abstractions need to work.</p>
+<p>AHA and YAGNI are very similar. YAGNI stands for <em>“You ain’t gonna need it”</em>. This principle came from Extreme Programming (XP). It says that a programmer shouldn’t add functionality until it’s really necessary. Ron Jeffries, a co-founder of XP, explained it as <em>“Always implement things when you actually need them, never when you just foresee that you will need them.”</em></p>
+<h2>Conclusion</h2>
+<p>Sorry about all the acronyms! Computer science and technology are full of them. Where half of them come from, is anyone’s guess…</p>
+<p>Hopefully all these principles have given you something to think about. They do have the potential to improve your design skills. </p>
+<p>For more on refactoring, see Martin Fowler’s website <a href="https://www.refactoring.com" rel="noopener" target="_blank">https://www.refactoring.com</a>. For another perspective on the Rule of Three, see the <a href="https://blog.codinghorror.com/rule-of-three/" rel="noopener" target="_blank">Coding Horror</a> page.</p>
+<p>Was this post useful? Let us know in the comments, and as always, stay safe and keep learning!</p>
+						</div>
+						
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Frefactoring-the-rule-of-three" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Frefactoring-the-rule-of-three" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Frefactoring-the-rule-of-three&amp;text=Refactoring%20and%20The%20Rule%20of%20Three" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Refactoring%20and%20The%20Rule%20of%20Three%20https%3A%2F%2Fincusdata.com%2Fblog%2Frefactoring-the-rule-of-three" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="coding-matters-frameworks-and-super-glue.html"><small>&laquo; Previous post</small><br>Coding matters: Frameworks and super glue</a></div>
+						<div class="col-6 text-end"><a href="coding-matters-a-weird-ai-story.html"><small>Next post &raquo;</small><br>Coding matters: A weird AI story</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

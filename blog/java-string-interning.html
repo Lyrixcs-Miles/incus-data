@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="String interning in Java is a way to store only a single copy of each different string value. String interning can make string processing faster. But it also has potential problems, including security issues.">
+		<!-- SITE TITLE -->
+		<title>What is Java String Interning? • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/java-string-interning">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="What is Java String Interning? • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="String interning in Java is a way to store only a single copy of each different string value. String interning can make string processing faster. But it also has potential problems, including security issues.">
+		<meta property="og:url" content="https://incusdata.com/blog/java-string-interning">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/java-string-interning.jpg">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">What is Java String Interning?</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>What is Java String Interning?</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/java-string-interning.jpg" class="img-fluid" alt="What is Java String Interning?" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 18 May 2022</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a></span></div>
+						<div class="arti_content incus-content">
+<p>This week we’re going to look at string <em>interning</em>.</p>
+<h2>The concept of string interning</h2>
+<p>String interning (short for “internalising”) is a mechanism to store only a single copy of each different string value. These string values are stored in a string <em>pool</em>. </p>
+<p>For interning to work, the string objects must be immutable (which is a given with Java). </p>
+<p>Interning can make string processing faster and use memory more efficiently. A downside of interning is that more time is needed when the string is first created and/or interned. </p>
+<h2>The constant String pool</h2>
+<p>To save memory space and improve performance (especially comparisons), the JVM maintains a pool of unique strings internally on the heap. The string pool is maintained privately by Java’s <code>String</code> class. T</p>
+<p>All <code>String</code> literals present at compile time are automatically interned by the compiler. Strings generated on the fly as the program executes won’t be interned automatically. </p>
+<p>When we use a string literal, e.g. <code>"Hello World"</code>, the JVM will look for this string value in its pool of strings, and:</p>
+<ul>
+<li>If found, it will return the reference of the already existing string.</li>
+<li>If not found, this string object is added to the pool and a reference to this newly added string is returned.</li>
+</ul>
+<p>For example, if we use the string <code>"Hello World"</code> twice in our code, we will get a reference to the same string.</p>
+<h2>String interning with the String.intern() method</h2>
+<p>The method <code>String.intern()</code> creates an identical copy of an existing <code>String</code> object in the heap memory and stores it in the constant string pool. A reference of the copy of the string object is returned by the <code>String.intern()</code> method. </p>
+<p>If a <code>String</code> with the same contents already exists in the constant string pool, then a new object won’t be created in the string pool, and the reference will point to the existing <code>String</code> object already in the string pool.</p>
+<p>All compile-time constant string literals are automatically interned using the <code>intern()</code> method. Obviously we can explicitly call the <code>intern()</code> method anywhere in our code.</p>
+<h2>String interning and comparisons</h2>
+<p>Because of interning, we can get different comparison results if we use <code>==</code> to test for string equality instead of using the <code>equals()</code> method. So a program might work correctly for some simple comparisons, but will fail on more complex ones. </p>
+<p>Example code follows:</p>
+<pre><code>String s0 = "Some string";             // literal string - created in the string constant pool
+String s1 = "Some string";             // automatically interned literal string - same as s0
+String s2 = new String("Some string"); // string object - created on the heap
+String s3 = s2.intern();               // exact copy of s2 - created in the string constant pool
+String s4 = s2.intern();               // exact copy of s2 - s3 and s4 are both interned
+String s5 = new String("Some string"); // another string object created on the heap
+System.out.println("s0 == s1 -&gt; " + (s0 == s1));  // same addresses in the string constant pool
+System.out.println("s1 == s2 -&gt; " + (s1 == s2));  // different addresses - heap vs pool
+System.out.println("s1 == s3 -&gt; " + (s1 == s3));  // same addresses in the string constant pool
+System.out.println("s2 == s3 -&gt; " + (s2 == s3));  // different addresses - heap vs pool
+System.out.println("s3 == s4 -&gt; " + (s3 == s4));  // same addresses in the string constant pool
+System.out.println("s2 == s5 -&gt; " + (s2 == s5));  // different addresses on the heap
+System.out.println("s0.equals(s1) -&gt; " + (s0.equals(s1)));  // same contents
+System.out.println("s1.equals(s2) -&gt; " + (s1.equals(s2)));  // ditto
+System.out.println("s1.equals(s3) -&gt; " + (s1.equals(s3)));  // ditto
+System.out.println("s2.equals(s3) -&gt; " + (s2.equals(s3)));  // ditto
+System.out.println("s3.equals(s4) -&gt; " + (s3.equals(s4)));  // ditto
+System.out.println("s2.equals(s5) -&gt; " + (s2.equals(s5)));  // ditto</code></pre>
+<p>When we explicitly create <code>String</code> instances using the <code>new</code> operator, the objects won’t be automatically interned. Every string object created using the <code>new</code> operator will be allocated a separate memory space on the heap. </p>
+<p>Remember that the <code>==</code> operator compares the addresses where objects are stored, versus the <code>equals()</code> method which compares the characters of the string one by one.</p>
+<p>The <code>intern()</code> method should be used on strings constructed with <code>new String()</code> if we want to compare them using the <code>==</code> operator.</p>
+<h2>Potential problems with string interning</h2>
+<p>There were some potential problems with interning.</p>
+<ul>
+<li>Objects must be immutable otherwise we can run into problems when developing multi-threaded applications.</li>
+<li>There can be memory de-allocation problems. Strings that are interned might never be garbage collected (depending on the JVM version used). From Java 8, the string pool is now created on the heap, instead of PermGen, so garbage collection can occur in the pool.</li>
+<li>Interning saves RAM at the expense of more processing time to detect and replace duplicate strings. </li>
+</ul>
+<h2>Security issues with string interning</h2>
+<p>String interning can have security implications. </p>
+<p>If we have sensitive text such as passwords stored as strings in memory, they might stay in memory even after the actual string objects have been garbage collected. That can be a security risk if memory dumps are somehow accessible. </p>
+<p>This problem exists even without interning since the garbage collector is non-deterministic. We should rather use a <code>char[]</code> for password input, and zero it immediately after use.</p>
+<h2>Extra, extra, read all about it</h2>
+<p>Objects other than strings can be interned. When primitive values are boxed into a wrapper object, some values (any <code>boolean</code>, any <code>byte</code>, <code>short</code> or <code>int</code> between −128 and 127, and any <code>char</code> from 0 to 127) are interned. Any two boxing conversions of one of these values are guaranteed to result in the same object.</p>
+<p>I’m always interested in your opinion, so please leave a comment. Your feedback helps me write tips that help you.</p>
+<p><a class="btn_one" href="../contact.html">Get a Java tip every week</a></p>
+						</div>
+						<div class="post_tags tag"><span>interning</span><span>Java programming</span><span>string</span><span>tip</span></div>
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-string-interning" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-string-interning" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-string-interning&amp;text=What%20is%20Java%20String%20Interning%3F" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=What%20is%20Java%20String%20Interning%3F%20https%3A%2F%2Fincusdata.com%2Fblog%2Fjava-string-interning" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="design-patterns-interpreter-pattern-part1.html"><small>&laquo; Previous post</small><br>Your Guide to Design Patterns – Interpreter Pattern (Part 1)</a></div>
+						<div class="col-6 text-end"><a href="copy-code-from-reddit.html"><small>Next post &raquo;</small><br>Reddit, steady, fail (or: Copying code from the Internet)</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

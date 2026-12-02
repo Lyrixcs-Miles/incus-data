@@ -1,0 +1,46 @@
+# Incus Data – Apache config for the static site
+# Keeps the same URLs as the old WordPress site (no .html in links Google already knows).
+
+Options -MultiViews -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Never serve the build tools
+RewriteRule ^_build(/|$) - [F,L]
+
+# Old WordPress blog category URLs -> new location
+RewriteRule ^categories/([^/]+)/?$ /blog/category/$1 [R=301,L]
+
+# Old WordPress system pages that no longer exist
+RewriteRule ^(cart|checkout|my-account|login|shop|academy)(/.*)?$ /contact [R=301,L]
+
+# /index.html -> /
+RewriteRule ^index\.html$ / [R=301,L]
+
+# /page.html -> /page  (one canonical URL per page)
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Strip trailing slashes (WordPress URLs sometimes had them)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /page -> page.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

@@ -1,0 +1,92 @@
+/* =====================================================================
+   Incus Data – subtle motion
+   One easing curve, short distances (≤16px), short durations (≤600ms).
+   Motion supports reading – it never delays content or moves layout.
+   Everything is switched off for visitors who ask for reduced motion.
+   ===================================================================== */
+:root {
+	--ease-out: cubic-bezier(.22, .61, .36, 1);
+	--t-fast: .18s;
+	--t-med: .3s;
+	--t-reveal: .6s;
+}
+
+/* ---------- scroll reveal (incus.js adds .rv, then .in when visible) ----------
+   Only hidden when JS is running (html.js), so content is never lost without JS. */
+.js .rv {
+	opacity: 0;
+	transform: translate3d(0, 16px, 0);
+	transition: opacity var(--t-reveal) var(--ease-out), transform var(--t-reveal) var(--ease-out);
+	transition-delay: var(--rv-delay, 0ms);
+	will-change: opacity, transform;
+}
+.js .rv.rv_fade { transform: none; }
+.js .rv.in { opacity: 1; transform: none; will-change: auto; }
+
+/* ---------- page entrance: header content settles in on load ---------- */
+@keyframes incus-rise { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes incus-fade { from { opacity: 0; } to { opacity: 1; } }
+.page_head .ph_crumbs { animation: incus-fade .5s var(--ease-out) both; }
+.page_head h1 { animation: incus-rise .55s var(--ease-out) .05s both; }
+.page_head .ph_lead, .page_head .ph_facts, .page_head .ph_actions { animation: incus-rise .55s var(--ease-out) .15s both; }
+.incus_hero .hero-text h1 { animation: incus-rise .7s var(--ease-out) both; }
+.incus_hero .hero-text p { animation: incus-rise .7s var(--ease-out) .08s both; }
+.incus_hero .hero_btns { animation: incus-rise .7s var(--ease-out) .16s both; }
+.incus_hero .hero_trust { animation: incus-rise .7s var(--ease-out) .24s both; }
+.incus_hero .hero-text-img img { animation: incus-fade .9s var(--ease-out) .15s both; }
+.incus_hero .home_ps { animation: incus-rise .7s var(--ease-out) .45s both; }
+
+/* ---------- hover: cards lift a little, links and arrows nudge ---------- */
+.person_card, .aside_card, .info_card, .book_card, .single_address, .cat_head .cat_more,
+.course_list .single_course, .mq_card, .single_testimonial {
+	transition: box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
+}
+.person_card:hover, .mq_card:hover, .single_testimonial:hover {
+	transform: translateY(-2px); box-shadow: var(--shadow-md, 0 10px 28px rgba(0, 0, 102, .08));
+}
+.related_grid .single_rc { transition: border-color var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out); }
+.related_grid .single_rc:hover { transform: translateY(-2px); }
+
+/* card images: very gentle zoom inside their frame (never on lecturer photos) */
+.single_course .course_thumb, .single_blog img {
+	transition: transform .6s var(--ease-out);
+}
+.single_course:hover .course_thumb, .single_blog:hover img { transform: scale(1.03); }
+.single_course { overflow: hidden; }
+
+/* buttons: quick colour change + 1px lift; arrows slide */
+.btn_one, .hero_btn, .header_cta {
+	transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out),
+		border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.btn_one:hover, .header_cta:hover { transform: translateY(-1px); }
+.btn_one:active, .hero_btn:active, .header_cta:active { transform: translateY(0); transition-duration: .05s; }
+.cat_more i, .bc_links a i, .aside_links a, .dd_foot a i, .read_more i { transition: transform var(--t-fast) var(--ease-out); }
+.cat_more:hover i, .dd_foot a:hover i { transform: translateX(3px); }
+.aside_links a:hover { transform: translateX(3px); }
+
+/* collapsible sections: chevron turns, content fades in when opened */
+details.c_section > summary::after, details.c_module > summary::after { transition: transform var(--t-med) var(--ease-out); }
+details[open] > .c_body { animation: incus-fade .35s var(--ease-out); }
+
+/* tabs: panel content fades in (Bootstrap's own .fade is a plain opacity switch) */
+.course-details-content .tab-pane.active .overview { animation: incus-rise .35s var(--ease-out); }
+.course-details-content .nav li a { transition: color var(--t-fast) var(--ease-out), border-color var(--t-med) var(--ease-out) !important; }
+
+/* floating WhatsApp: soft attention pulse twice after load, then still */
+@keyframes incus-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .45); } 100% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); } }
+.wa_float { animation: incus-pulse 1.6s var(--ease-out) 2.5s 2; transition: transform var(--t-fast) var(--ease-out); }
+.wa_float:hover { transform: scale(1.06); }
+
+/* in-page jumps glide instead of teleporting */
+html { scroll-behavior: smooth; }
+
+/* ---------- respect reduced-motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.js .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+	*, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
+
+/* blog card image zooms inside its own frame */
+.single_blog > a:first-child { display: block; overflow: hidden; }

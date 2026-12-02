@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="We hear a lot of talk about Docker and Kubernetes. Lewis explains how they fit into the world of containerisation.">
+		<!-- SITE TITLE -->
+		<title>Docker and Kubernetes • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/docker-and-kubernetes">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Docker and Kubernetes • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="We hear a lot of talk about Docker and Kubernetes. Lewis explains how they fit into the world of containerisation.">
+		<meta property="og:url" content="https://incusdata.com/blog/docker-and-kubernetes">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/docker-kubernetes.png">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Docker and Kubernetes</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Docker and Kubernetes</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/docker-kubernetes.png" class="img-fluid" alt="Docker and Kubernetes - images of container ship with the docker and kubernetes logos" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 01 Nov 2022</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a>, <a href="category/software-tools.html">Software and Tools</a></span></div>
+						<div class="arti_content incus-content">
+<p>Over the last few weeks we’ve looked at cloud computing and some of the technologies that support it, like virtual machines, hypervisors and containers. This week we’ll have a closer look at Docker and Kubernetes.</p>
+<p>Docker and Kubernetes are the two technologies that are most often referred to when talking about containers. They are independent technologies and can be used with or without each other. They are complementary inasmuch as Docker technology is mainly used to build containers, and Kubernetes is used to manage and run multiple containers.</p>
+<ul>
+<li>
+<p>Docker is used <em>before</em> and <em>during</em> the deployment of application containers. Docker automates the building and deployment of containers. It assists the continuous integration/development (CI/CD) process.</p>
+</li>
+<li>
+<p>Kubernetes is used <em>after</em> container deployment for automated scheduling and management of containers. Kubernetes manages clusters of multiple containers. </p>
+</li>
+</ul>
+<h2>Container Revision</h2>
+<p>Remember that a container is a packaging of an executable software unit. It contains an application along with all the libraries and other dependencies it needs to run. Container do not include a copy of a guest operating system. Containers prevent the common problem of “I don’t know why it doesn’t run here; it runs just fine on my computer”. Because the application is packaged with everything it needs, it’s guaranteed to run anywhere, whether on a laptop, a desktop computer, a mainframe, or in the cloud.</p>
+<p>An application can consist of many processes, such as front-end components, the back-end application logic processing, the database persistence layer, REST and/or SOAP web services, etc. Each process can be packaged in a separate container. This allows an application to be easily scaled up or down as demand changes. Because containers are small, they are very fast to spin up when extra containers are needed for processes under demand. If a bug is found in one container, it’s easy to run the rest of the application continuously across the other containers while the separate container with the buggy code is being updated.</p>
+<p>A best practice is to install only one process per container. This allows us to easily replace components while other unrelated components are running. This facilitates scalability. Small, lightweight containers are also ideal for microservices architectures, where applications are made up of smaller, loosely coupled, independent services. </p>
+<p>Obviously, if there are many containers running at the same time, it becomes essential to have some controlling engine/node to manage the container interactions. This mechanism is called <em>container orchestration</em>.</p>
+<h2>Docker</h2>
+<p>Docker is an open-source containerization platform. Docker provides the tools that allow developers to quickly and easily package applications into small, isolated containers. One of the reasons behind Docker’s success is the portability of Docker containers. They can run on any computer whether it’s a desktop, a mainframe or somewhere in the cloud. </p>
+<p>Some of the advantages of running an application in a Docker container are:</p>
+<ul>
+<li>The application executes in the same environment no matter where it is, so always runs identically.</li>
+<li>The application just works because all the dependencies are packaged together.</li>
+<li>A container is very fast to start up. It can start up in seconds versus minutes for a full VM (virtual machine).</li>
+<li>Containers are less resource hungry than VMs.</li>
+<li>Applications can be sandboxed from each other.</li>
+</ul>
+<p>The Docker Engine is the runtime environment that allows developers to build and run containers.</p>
+<p>Docker images are defined using a <em>Dockerfile</em>. This is a text file containing a list of instructions to package an application into an image. It specifies everything needed to build a Docker container image, such as network configurations, port addresses, file locations, etc. The Docker Engine runs this list of commands to assemble the image. When the image is run, it becomes one instance (or multiple instances) of the container. </p>
+<p>Docker images are built on top of other pre-built images. It’s possible to build a Docker image from scratch, but they are mostly pull from common repositories. The <a href="https://hub.docker.com/" rel="noopener" target="_blank">Docker Hub repository</a> is the best place to find prebuilt images. Using the Docker CLI (command line interface) tool we can push and pull images to and from registries.</p>
+<p>Docker has over 50 CLI commands and countless options and child commands. Some of the common commands used to create and run containers are the following:</p>
+<ul>
+<li><code>docker build</code>: builds a new Docker image from a Dockerfile and other dependencies.</li>
+<li><code>docker create</code>: creates a new Docker image from an existing image. This creates a writeable container layer over the image.</li>
+<li><code>docker run</code>: identical to <code>docker create</code>, except it also runs the container after creation.</li>
+<li><code>docker exec</code>: used to execute a new command inside an already running container.</li>
+</ul>
+<p>Docker has a tool called Compose for defining and running multi-container applications. It creates a YAML file to specify which services are included in the application. Containers can be deployed and run with a single command via the Docker CLI.</p>
+<h2>Container Orchestration</h2>
+<p>Docker works well with smaller applications, but large enterprise applications can involve a huge number of containers — sometimes hundreds or even thousands. This becomes overwhelming for the IT teams that have to manage them. That’s where container orchestration comes in. </p>
+<p>Container orchestration products provide services such as:</p>
+<ul>
+<li>Automated deployment.</li>
+<li>Automated rollouts and rollbacks.</li>
+<li>Auto-scaling under load.</li>
+<li>Load balancing between containers.</li>
+<li>Exposing endpoints and service discovery.</li>
+<li>Monitoring, logging and analytics.</li>
+</ul>
+<p>Docker has its own orchestration tool, Docker Swarm, but the most popular and robust option is Kubernetes.</p>
+<h2>Kubernetes</h2>
+<p>Kubernetes is an open-source container orchestration platform. Like a conductor leading an orchestra and keeping the musicians together, Kubernetes schedules and automates the deployment and management of containerized applications. Kubernetes is Greek for “helmsman”, “pilot”, or “governor”. It sometimes abbreviated to <em>K8S</em> (as in 8 letters between the K and the S in the word).</p>
+<p>The Kubernetes Engine is installed across a number of physical or virtual servers to create a Kubernetes cluster. Multiple containers operate together in a cluster. The cluster includes a master node that schedules the work for the rest of the containers (worker nodes) in the cluster. The master node determines where to host containers and how to put them together.</p>
+<p>Features of Kubernetes include:</p>
+<ul>
+<li>Automated deployment: Kubernetes schedules and automates container deployment across multiple nodes. </li>
+<li>Service discovery and load balancing: Kubernetes exposes a container on the network and uses load balancing to ensure high availability.</li>
+<li>Auto-scaling: Kubernetes automatically starts up new containers to handle heavy loads.</li>
+<li>Self-healing: Kubernetes restarts, replaces or reschedules containers when they fail or if nodes die. It kills containers that don’t respond to specified health checks.</li>
+<li>Automated rollouts and rollbacks: It rolls out application changes and rolls back those changes if something goes wrong.</li>
+</ul>
+<p>Kubernetes can run and manage containers built with the Open Container Initiative (OCI), which is Docker’s own image format. Later versions of Docker have built-in integration with Kubernetes. </p>
+<h2>Docker Swarm</h2>
+<p>Docker Swarm is another open-source container orchestration platform. Docker Swarm provides native support for orchestrating clusters of Docker Engines. A Swarm cluster consists of Swarm manager nodes (that orchestrate and manage the cluster) and worker nodes (that execute tasks as directed by the manager nodes). All of these nodes are deployed on Docker Engines.</p>
+<p>Some of the differences between Kubernetes and Docker Swarm include:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm incus-table">
+<thead>
+<tr>
+<th>Kubernetes</th>
+<th>Docker Swarm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complex installation</td>
+<td>Easier installation</td>
+</tr>
+<tr>
+<td>More powerful</td>
+<td>Limited functionality</td>
+</tr>
+<tr>
+<td>High learning curve</td>
+<td>Easier to learn and use</td>
+</tr>
+<tr>
+<td>Supports auto-scaling</td>
+<td>Manual scaling</td>
+</tr>
+<tr>
+<td>Built-in monitoring</td>
+<td>Monitoring with third-party tools</td>
+</tr>
+<tr>
+<td>Manual load balancing</td>
+<td>Automatic load balancing</td>
+</tr>
+<tr>
+<td>Needs separate CLI tool</td>
+<td>Integrates with Docker CLI</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What’s Next?</h2>
+<p>You should now have a better understanding of containers and container orchestration.</p>
+<p>If you’d like to do more reading, you can go to the home pages of <a href="https://www.docker.com/" rel="noopener" target="_blank">Docker</a> and <a href="https://kubernetes.io/" rel="noopener" target="_blank">Kubernetes</a></p>
+<p>Wikipedia also has good articles on <a href="https://en.wikipedia.org/wiki/Docker_(software)" rel="noopener" target="_blank">Docker</a> and <a href="https://en.wikipedia.org/wiki/Kubernetes" rel="noopener" target="_blank">Kubernetes</a>.</p>
+<p>IBM has some excellent resources at the <a href="https://www.ibm.com/cloud/learn/all" rel="noopener" target="_blank">IBM Cloud Learn Hub</a>.</p>
+<p>In the next post we’ll have a look at microservices.</p>
+<p>Don’t forget to share your comments and experiences.</p>
+						</div>
+						
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fdocker-and-kubernetes" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fdocker-and-kubernetes" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fdocker-and-kubernetes&amp;text=Docker%20and%20Kubernetes" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Docker%20and%20Kubernetes%20https%3A%2F%2Fincusdata.com%2Fblog%2Fdocker-and-kubernetes" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="please-dont-eat-the-toner.html"><small>&laquo; Previous post</small><br>Please don’t eat the toner</a></div>
+						<div class="col-6 text-end"><a href="plumbing-and-software.html"><small>Next post &raquo;</small><br>What plumbing and software have in common</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

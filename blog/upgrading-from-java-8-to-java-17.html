@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="There are good reasons to upgrade from Java 8 to Java 17. Big companies don&#x27;t upgrade Java versions easily or quickly. Lewis compares the two versions to explain some of the advantages.">
+		<!-- SITE TITLE -->
+		<title>Upgrading from Java 8 to Java 17 • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/upgrading-from-java-8-to-java-17">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Upgrading from Java 8 to Java 17 • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="There are good reasons to upgrade from Java 8 to Java 17. Big companies don&#x27;t upgrade Java versions easily or quickly. Lewis compares the two versions to explain some of the advantages.">
+		<meta property="og:url" content="https://incusdata.com/blog/upgrading-from-java-8-to-java-17">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/upgrade-java.png">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Upgrading from Java 8 to Java 17</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Upgrading from Java 8 to Java 17</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/upgrade-java.png" class="img-fluid" alt="Upgrade from Java 8 to Java 17 - image of coffee being poured from a pot into a cup." /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 05 Sep 2023</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a></span></div>
+						<div class="arti_content incus-content">
+<p>Java 8 has been around for what seems like forever! More than 9 years after its release in 2014, it’s still the most widely used version. Why is that? Java 8 provided lots of new language features that gave Java developers a good reason to upgrade. These features included functional programming, lambda expressions, streams, and extensive API extensions. Not to mention changes to the JVM with the removal of the permanent generation and performance improvements to the G1 garbage collector. It was the Java version to use!</p>
+<p>The vast majority of our clients still use it. Absolutely nothing wrong with that. It’s a long term support (LTS) release and will be supported till the middle of 2026. As of this writing the latest update of Java 8 is update 382, so it’s still going strong.</p>
+<h2>A Word On Versions</h2>
+<p>As we all probably know by now, there has been a six-monthly formal Java version release cycle. This started from Java 9. Every March and September, a new version of Java has been released. Obviously no-one can put a new release into production every 6 months, because that wouldn’t leave much time for new development work.</p>
+<p>In the beginning, every third release was going to be a long term support (LTS) release, with the others being mainly short term support (STS) releases. STS means that as the next version is released, support and development on the previous version will stop, and the old version will reach its end of life (EOL).</p>
+<p>However, not every third release has become an LTS release. Java 8 is an LTS version, as is Java 11. According to the original statements, Java 14 should have been, but isn’t. Java 17 is the latest LTS, and so far, has the longest EOL, being sometime in 2030.</p>
+<p>Over the years, Java has introduced a number of new features in a phased manner. These features improve multiple aspects such as performance, productivity, and ease of use. Each version is essentially a stepping stone to the next release. New language features and enhancements are first previewed, possibly a few times, before becoming a final, accepted feature. </p>
+<p>Very often you’ll see an article saying a new feature was introduced in Java 11 or Java 17, whereas in reality it was released in an earlier version. Don’t worry too much about the exact version when a feature was released. All the features essentially roll up to either Java 11 or Java 17. For example, most articles say that modularization (Project Jigsaw) was introduced in Java 11, while it actually appeared in Java 9. But because no-one should actually be using Java 9 or Java 10 for any development, the feature release is said to be in Java 11. </p>
+<p>As already mentioned, Java 8 EOL date is May 2026. Java 11 EOL date is October 2024. Java 17 was released in October 2021, and its EOL date is 2030. So you’re better off using Java 8 or 17 than 11.</p>
+<p>See <a href="https://javaalmanac.io/jdk/" rel="noopener" target="_blank">https://javaalmanac.io/jdk/</a> for release and EOL dates.</p>
+<h2>When and Why Should You Upgrade?</h2>
+<p>I’m a big proponent of <strong>not</strong> upgrading to the latest and greatest version of any piece of software the moment it’s released. Yes, there’s something to be said about being on the leading edge of technology, but from bitter experience, many times it’s been more like the <em>bleeding</em> edge of technology.</p>
+<p>Upgrading any application to take advantage of the latest technology is costly and time-consuming, and fraught with many pitfalls. The game must be worth the candle, otherwise why do it?</p>
+<p>Is it a good time to move on from Java 8?  What’s in Java 17? What does it bring to the party when compared to Java 8?</p>
+<p>Let’s look at some of the advantages of upgrading from Java 8 to Java 17 (if you haven’t taken part of the plunge already by upgrading to Java 11).</p>
+<p>Advantages to upgrading include:</p>
+<ul>
+<li>Language enhancements.</li>
+<li>Framework integration and support.</li>
+<li>Enhanced performance.</li>
+<li>Improved security.</li>
+</ul>
+<h2>Language Enhancements</h2>
+<p>There are a number of language enhancements when you look at Java 17 from a Java 8 viewpoint. Some are small, some are large, some you may never use, some might become indispensable in your project. None have to be used right away. Some might make you wonder how you ever coded in Java without them.</p>
+<p>I’ll just mention most of them here without going into too much detail. The details will come in later posts (or even in previous posts).</p>
+<ul>
+<li>
+<p>The module system was introduced for ease of maintenance and scalability. Developers can use it to create and maintain class libraries and large JSE/JEE applications. It is also used to modularize the Java SE platform itself. The module system is a huge topic. I wrote a series of posts around this, starting with <a href="java-modularity-part-1.html">Modularity: Part 1</a>. </p>
+</li>
+<li>
+<p>Small amendments to the Java 7 Coin project have been made. These include allowing private methods in interfaces and no longer allowing the single underscore character (<code>_</code>) as a one-character identifier. </p>
+</li>
+<li>
+<p>The <code>var</code> reserved type name uses type inference to reduce repetitive boilerplate coding. See my previous post on <a href="local-type-variable-inference-in-java.html">local type inferences</a>.</p>
+</li>
+<li>
+<p>The <code>switch</code> can now be used as either a statement or an expression. You can use either traditional <code>case ...</code> labels (with fall through) or the new <code>case ... -&gt;</code> labels (with no fall through). Switch expressions can also yield a value. See my previous <a href="switch-expressions-in-java.html">post on switch expressions</a>.</p>
+</li>
+<li>
+<p>Compact strings halve the memory usage of <code>String</code> objects if they only contain ASCII characters. See my previous <a href="compact-strings-java.html">post on compact strings</a>.</p>
+</li>
+<li>
+<p>Text blocks make code more readable by avoiding unnecessary string formatting. String blocks are delimited by triple quotes, and can contain multiple double quoted strings without needing escape characters. This makes it very easy to write JSON, HTML and similar strings. See my previous <a href="java-text-blocks.html">post on text blocks</a>.</p>
+</li>
+<li>
+<p>Records are classes intended to hold pure immutable data. Creating data transfer objects (DTOs) using records is simple and reduces lots of boilerplate code. See my previous posts of records – <a href="java-records-part-1.html">part 1</a> and <a href="java-records-part-2.html">part 2</a>.</p>
+</li>
+<li>
+<p>Pattern matching is commonly needed to conditionally extract components from objects. This can now be done more concisely and safely. Two new pattern matching features have been introduced: in an enhanced <code>instanceOf</code> operator and in <code>switch</code> expressions.</p>
+</li>
+<li>
+<p>Sealed classes/interfaces can only be extended or implemented by classes that are allowed to do so. Sealed classes declaratively restrict the set of subclasses in a cleaner way than using access modifiers.</p>
+</li>
+<li>
+<p>More useful <code>NullPointerException</code> messages allow easier debugging.</p>
+</li>
+</ul>
+<h2>Framework Integration and Support</h2>
+<p>Java 17 integrates with a variety of frameworks such as Spring, Hibernate, Jakarta EE (formerly Java EE), Apache Kafka, Spark, and Quakus. Many of the newer versions of these frameworks require a Java 17 baseline. Which framework should you use? Every framework has its own unique features, but that’s a topic for another post. </p>
+<h2>Enhanced Performance</h2>
+<p>JIT (Just-In-Time) compilers are fast, but Java applications can get so large that it takes a long time for the JIT to warm up completely. Ahead-Of-Time (AOT) compilation reduces program startup time and improves runtime performance. <code>jaotc</code> is an ahead-of-time compiler that produces native code for compiled Java methods.</p>
+<p>Many performance improvements were made to the low-pause G1 garbage collector in Java 8 and later releases. Other garbage collectors have been added. This includes the low-latency Z Garbage Collector (ZGC) and the low-pause-time Shenandoah garbage collector. </p>
+<h2>Improved Security</h2>
+<p>It is critical that your applications are secure. In Java 17 there are upgraded security features that help protect users’ data and ensure application integrity. Many known security vulnerabilities in previous Java versions have been resolved.</p>
+<h2>Downsides to Upgrading</h2>
+<p>Lots of code changes! Lots of testing! Deprecation and removal of APIs!</p>
+<p>All Java applications contain both the code you wrote and a number of class dependencies. If any APIs being used are deprecated or removed, this might break your code, the dependencies, or both. You must make sure the dependencies are up to date to prevent breaking issues.</p>
+<p>Sometimes you might have to wait for a new framework version that is compatible with your chosen Java version before you can upgrade. </p>
+<p>Marc Hoffmann and Cay Horstmann have created a very useful website where you can view the API changes for any Java version. Check out the <a href="https://javaalmanac.io/" rel="noopener" target="_blank">Java Version Almanac website</a>. They have a lot of other technical information online as well. </p>
+<h2>Conclusion</h2>
+<p>Before upgrading to Java 17 (or any other LTS version) you need to do a lot of research as part of the pre-upgrade evaluation process. You need solid knowledge of any dependencies to prevent breaking your application.</p>
+<p>The language enhancements are always welcome, and rarely, if ever, cause breaking changes.</p>
+<p>Was this post useful? Please share your comments, and as always, stay safe and keep learning!</p>
+						</div>
+						
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fupgrading-from-java-8-to-java-17" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fupgrading-from-java-8-to-java-17" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fupgrading-from-java-8-to-java-17&amp;text=Upgrading%20from%20Java%208%20to%20Java%2017" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Upgrading%20from%20Java%208%20to%20Java%2017%20https%3A%2F%2Fincusdata.com%2Fblog%2Fupgrading-from-java-8-to-java-17" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="coding-matters-the-answer-is-in-the-camera.html"><small>&laquo; Previous post</small><br>Coding matters: The answer is in the camera</a></div>
+						<div class="col-6 text-end"><a href="coding-matters-slow-motion-apocalypse.html"><small>Next post &raquo;</small><br>Coding matters: Slow-motion apocalypse</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

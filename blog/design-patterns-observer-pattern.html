@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="The Observer pattern is another useful design pattern. We can use it when we are interested in the state of an object, and we want to be notified whenever there is a change in its state.">
+		<!-- SITE TITLE -->
+		<title>Your Guide to Design Patterns - Observer Pattern • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/design-patterns-observer-pattern">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Your Guide to Design Patterns - Observer Pattern • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="The Observer pattern is another useful design pattern. We can use it when we are interested in the state of an object, and we want to be notified whenever there is a change in its state.">
+		<meta property="og:url" content="https://incusdata.com/blog/design-patterns-observer-pattern">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/design-pattern-observer-pattern.png">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Your Guide to Design Patterns – Observer Pattern</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Your Guide to Design Patterns – Observer Pattern</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/design-pattern-observer-pattern.png" class="img-fluid" alt="Design Patterns Observer Pattern" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 17 Oct 2021</span><span><i class="ti-folder"></i> <a href="category/programming.html">Programming</a></span></div>
+						<div class="arti_content incus-content">
+<p>This week we’ll continue our exploration of design patterns and look at a commonly used behavioural pattern, the <em>Observer</em> pattern.</p>
+<h2>The Observer Pattern</h2>
+<p>The Gang of Four book defines the Observer pattern as follows:</p>
+<p><em>“Define a one-to-many dependency between objects so that one object changes state, all its dependents are notified and updated automatically.”</em></p>
+<p>The Observer design pattern is useful when we’re interested in the state of an object and want to be notified whenever there’s any change in its state.</p>
+<p>One of the most common uses for the Observer pattern is when we code event listeners in applications with graphical user interfaces (GUIs).</p>
+<h2>Structure</h2>
+<p>The Observer pattern consists of the following participants:</p>
+<ul>
+<li>The object that watches the state of another object is called the <em>Observer</em>.</li>
+<li>The object being watched is called the <em>Subject</em>. A subject may have any number of observers. All observers are notified whenever the subject changes state.</li>
+</ul>
+<p>The Observer pattern is also known as <em>Publish-Subscribe</em>. The subject is the publisher. It sends out notifications without having to know who its observers are. Any number of observers can subscribe to receive notifications.</p>
+<h2>Observer in the Java APIs</h2>
+<p>Here are some examples of the Observer pattern from the standard Java APIs:</p>
+<ul>
+<li>The Observer pattern is supported by the <code>Observer</code> and <code>Observable</code> classes in the <code>java.util</code> package. However, these classes are not used very often in real world Java programming because the <code>Observable</code> class must be subclassed. Java only supports single inheritance, so this becomes a problem if the subject class already extends another class.</li>
+<li><code>Observable</code> and <code>Observer</code> have been deprecated in Java 9 because their event model is fairly limited. The order of notifications delivered by <code>Observable</code> is unspecified, and state changes do not correspond one-to-one with the notifications. The <code>update()</code> method of the <code>Observer</code> is passed an <code>Observable</code> object. If we need to know what specific object it is, we have to implement our own code using <code>instanceof</code> checking and type casting.</li>
+<li>The better approach to implementing the Observer pattern is with events and listeners. A custom event can extend the <code>java.util.EventObject</code> class. The <code>java.util.EventListener</code> tagging interface is used to define a listener class. Over 330 interfaces and classes in Java SE implement this interface.</li>
+<li>The JEE Servlet API uses listeners to be advised of changes to the <code>ServletContext</code>, the <code>ServletRequest</code> and the <code>HttpSession</code>.</li>
+<li>JSF (JavaServer Faces) uses it in the <code>javax.faces.event.PhaseListener</code>.</li>
+<li>The Spring <code>ApplicationContext</code> container implements the <code>ApplicationEventPublisher</code> interface which allows events to be published with the <code>publishEvent()</code> methods.</li>
+</ul>
+<h2>State Pattern: Example Code</h2>
+<p>Back in our first person shooter game, we’ve decided that when players are stuck in a dangerous situation, they could call for reinforcements. Obviously the reinforcements won’t arrive instantly; they may be helping another player, or be far away on the game map.</p>
+<p>The player would just as obviously like to know when the reinforcements are on the way. We can just let the player keep on radioing in to headquarters to find out when help is on the way, which will take time and energy, and distract the player from defending themselves from the zombie hordes or werewolf packs.</p>
+<p>A better solution would be to allow the player to register a call with HQ and be advised when to expect the reinforcements. This is where the Observer design pattern comes into its own.</p>
+<p>The player would be the observer. Headquarters would have a number of observers, who they would notify whenever reinforcements are on their way.</p>
+<p>We won’t use the <code>Observer</code> and <code>Observable</code> classes in this example. We’ll take the alternative approach of using events and listeners.</p>
+<p>Let’s first define an event class for the reinforcements:</p>
+<pre><code>public class CavalryIsOnTheWayEvent extends java.util.EventObject {
+    private String message;
+    public CavalryIsOnTheWayEvent(Object source, String message) {
+        super(source);
+        this.message = message;
+    }
+    public String getMessage() {
+        return message;
+    }
+}</code></pre>
+<p>The superclass <code>EventObject</code> provides a <code>getSource()</code> method so that listeners will be able to get a reference to the object that sent the event. It’s not particularly important to know here because there is only one headquarters, but in later versions of the game, the reinforcements may be sent from other areas.</p>
+<p>Next we need to create a listener interface that will be implemented by the player. THis interface will extend the <code>java.util.EventListener</code> interface:</p>
+<pre><code>public interface CavalryListener extends java.util.EventListener {
+    public void helpIsComing(CavalryIsOnTheWayEvent event);
+}</code></pre>
+<p>The <code>HeadQuarters</code> class must handle listener registration and notifications internally. The <code>Observable</code> class handle registration and notifications, but it needs to be subclassed. This would be a problem if the <code>HeadQuarters</code> class extended another class, which could easily be the case as we extend the game.</p>
+<pre><code>public class HeadQuarters {
+    private List listeners;
+    public HeadQuarters() {
+        listeners = new ArrayList&lt;&gt;();
+        // other constructor code
+    }
+    public void addCavalryListener(CavalryListener listener) {
+        listeners.add(listener);
+    }
+    public void removeCavalryListener(CavalryListener listener) {
+        listeners.remove(listener);
+    }
+    public void sendingOutReinforcements() {
+        fireHelpIsComing("The cavalry is 10 minutes away!");
+    }
+    protected void fireHelpIsComing(String message) {
+        CavalryIsOnTheWayEvent event;
+        event = new CavalryIsOnTheWayEvent(this, message);
+        for (CavalryListener listener : listeners) {
+            listener.helpIsComing(event);
+        }
+    }
+}</code></pre>
+<p>The <code>Player</code> object is the listener/observer and needs to implement the <code>CavalryListener</code> interface:</p>
+<pre><code>public class Player implements CavalryListener {
+    // other code
+    public void helpIsComing(CavalryIsOnTheWayEvent event) {
+        System.out.println ("Help has been sent from " + event.getSource() );
+        System.out.println ("The message was " + event.getMessage() );
+    }
+}</code></pre>
+<p>This is how the code works in the client program:</p>
+<pre><code>HeadQuarters hq = new HeadQuarters();
+Player player   = new Player();
+hq.addCavalryListener(player);
+hq.sendingOutReinforcements(30);
+hq.sendingOutReinforcements(20);
+hq.sendingOutReinforcements(10);</code></pre>
+<h2>Related Patterns</h2>
+<p>The Observer pattern is used in the Model-View-Controller architecture. The Model is the Subject; the View is the Observer.</p>
+<h2>What’s next?</h2>
+<p>In the weeks ahead, we’ll continue examining some of the more useful design patterns. Stay tuned!</p>
+<p>As always, please share your comments and questions.</p>
+<p><a class="btn_one" href="../contact.html">Get a Java tip every week</a></p>
+<p>You’ve probably heard of a functional interface before, often in the same breath as lambdas. What are functional interfaces, and why are they used with lambdas?</p>
+<p>Lambdas and functional interfaces go hand in hand in Java.</p>
+<p>A functional interface is simply <em>an interface that has a single abstract method</em>. Before Java 8, they were referred to as SAM interfaces.</p>
+<p>Why are these interfaces so important that they have their own term? Two reasons:</p>
+<ol>
+<li><strong>Good design.</strong><br/>The “I” in the SOLID design principles refers to the Interface Segregation Principle. This states that many small interfaces are better than one large general purpose interface. Clients shouldn’t be forced to implement interfaces they don’t use. So functional interfaces are the ultimate small interface.</li>
+<li><strong>Lambdas.</strong><br/>The only way the compiler can infer which method you’re trying to implement with a lambda expression is that there is only a <b>single</b> method that you can implement.</li>
+</ol>
+<h2>Quick recap</h2>
+<p>Let’s revisit the <code>Comparator</code> example from <a href="comparable-vs-comparator.html">the previous post</a>.</p>
+<p>Using the anonymous inner class code, it’s obvious what you’re doing: you’re implementing the <code>compare()</code> method:</p>
+<pre><code>// use an anonymous inner class to create a Comparator object
+TreeSet ts = new TreeSet&lt;&gt;(
+        new Comparator() {
+            @Override
+            public int compare(Employee e1, Employee e2) {
+                return e1.getAge() - e2.getAge();
+            }
+        }
+    );
+</code></pre>
+<p>But when you’re using a lambda expression, what can the compiler infer? The only way it can work out what you’re trying to do, is if you’re only allowed to implement a single method.</p>
+<pre><code>// use an lambda to create a Comparator object
+TreeSet ts = new TreeSet&lt;&gt;(
+         (Employee e1, Employee e2) -&gt; { 
+                  return e1.getAge() - e2.getAge(); }
+    );</code></pre>
+<p>The <code>Comparator</code> interface is a functional interface, with the <code>compare()</code> method being the only abstract method.</p>
+<h2>@FunctionalInterface annotation</h2>
+<p>The <code>@FunctionalInterface</code> annotation marks the interface as a functional interface. It forces the compiler to check that there is only one abstract method.</p>
+<p>At first this seems unnecessary. Interfaces are usually very small Java classes and it should be easy to just see what’s in the interface. But from Java 8, we’re allowed to have implemented methods in an interface. These are static and default methods. If there are a lot of methods, it is difficult for a programmer to check that they only have one abstract method, or haven’t forgotten to implement a method appropriately.</p>
+<p>For example:</p>
+<pre><code>@FunctionalInterface
+public interface MyInterface {
+    public void foo(); // single abstract method
+    // default instance method - can be overridden if needed
+    public default void bar() {
+        // appropriate code
+    }
+    // static class method - called as MyInterface.baz() 
+    public static void baz() {
+       // appropriate code
+    }
+}</code></pre>
+<h2>Functional interfaces as targets for lambda expressions</h2>
+<p>As a general rule, you can’t reuse lambda expressions. If you pass a lambda expression to a method, you would usually copy-and-paste it if you wanted to use it again.</p>
+<p>Functional interfaces to the rescue! Variables of functional interface types can be used as targets for lambda expressions. This means that you can assign a lambda expression to a variable, as long as that variable’s type is a functional interface.</p>
+<p>Revisiting the <code>Comparator</code> example, we can reuse the lambda expression easily if we assign it to a functional interface type:</p>
+<pre><code>Comparator cmp1 = (Employee e1, Employee e2) -&gt; { 
+                     return e1.getAge() - e2.getAge(); }
+Comparator cmp2 = (e1, e2) -&gt; { 
+                     return e1.getAge() - e2.getAge(); }
+Comparator cmp3 = (e1, e2) -&gt; 
+                     e1.getAge() - e2.getAge();
+TreeSet ts = new TreeSet&lt;&gt;(cmp3);
+</code></pre>
+<p>I’ll cover the default and static methods of <code>Comparator</code> in a later post.</p>
+						</div>
+						<div class="post_tags tag"><span>design patterns</span><span>design principles</span><span>MVC architecture</span><span>observer pattern</span><span>publish-subscribe</span><span>tip</span></div>
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-observer-pattern" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-observer-pattern" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-observer-pattern&amp;text=Your%20Guide%20to%20Design%20Patterns%20%E2%80%93%20Observer%20Pattern" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Your%20Guide%20to%20Design%20Patterns%20%E2%80%93%20Observer%20Pattern%20https%3A%2F%2Fincusdata.com%2Fblog%2Fdesign-patterns-observer-pattern" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"><a href="the-ghost-in-the-electronics.html"><small>&laquo; Previous post</small><br>The Ghost in the Electronics</a></div>
+						<div class="col-6 text-end"><a href="dont-let-a-programmer-name-your-child.html"><small>Next post &raquo;</small><br>Why you don’t let a programmer name your child</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

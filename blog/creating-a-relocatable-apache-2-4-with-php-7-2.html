@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<!-- Meta -->
+		<meta charset="utf-8">
+		<script>document.documentElement.classList.add('js');</script>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="Several packaged versions of Apache and PHP (often bundled together with MariaDB or MySQL) are avail­able. You may, however, want more control, or to">
+		<!-- SITE TITLE -->
+		<title>Creating a Relocatable Apache 2.4 with PHP 7.2 • 2026 • Incus Data Programming Courses</title>
+		<link rel="canonical" href="https://incusdata.com/blog/creating-a-relocatable-apache-2-4-with-php-7-2">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Incus Data">
+		<meta property="og:title" content="Creating a Relocatable Apache 2.4 with PHP 7.2 • 2026 • Incus Data Programming Courses">
+		<meta property="og:description" content="Several packaged versions of Apache and PHP (often bundled together with MariaDB or MySQL) are avail­able. You may, however, want more control, or to">
+		<meta property="og:url" content="https://incusdata.com/blog/creating-a-relocatable-apache-2-4-with-php-7-2">
+		<meta property="og:image" content="https://incusdata.com/assets/img/uploads/2019/06/portable-apache-1-1.webp">
+		<link rel="icon" href="../assets/img/brand/favicon-48.png?v=202611282319" sizes="48x48" type="image/png">
+		<link rel="icon" href="../assets/img/brand/favicon.png?v=202611282319" sizes="192x192" type="image/png">
+		<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png?v=202611282319">
+		<!-- Latest Bootstrap min CSS -->
+		<link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<!-- Font Awesome CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
+		<link rel="stylesheet" href="../assets/fonts/themify-icons.css">
+		<!--- owl carousel Css-->
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.carousel.css">
+		<link rel="stylesheet" href="../assets/owlcarousel/css/owl.theme.css">
+		<!--jquery-simple-mobilemenu Css-->
+		<link rel="stylesheet" href="../assets/css/jquery-simple-mobilemenu.css?v=202611282319">
+		<!-- MAGNIFIC CSS -->
+		<link rel="stylesheet" href="../assets/css/magnific-popup.css">
+		<!-- animate CSS -->
+		<link rel="stylesheet" href="../assets/css/animate.css">
+		<!-- Style CSS -->
+		<link rel="stylesheet" href="../assets/css/style.css?v=202611282319">
+		<!-- Incus Data brand + content styles -->
+		<link rel="stylesheet" href="../assets/css/incus.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-responsive.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-header.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-system.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-layout.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-mobile.css?v=202611282319">
+		<link rel="stylesheet" href="../assets/css/incus-motion.css?v=202611282319">
+	</head>
+
+	<body data-spy="scroll" data-offset="80" class="">
+
+		<a class="skip_link" href="#main">Skip to content</a>
+
+		<!-- START TOP BAR (desktop) -->
+		<div class="topbar">
+			<div class="container topbar_inner">
+				<ul class="topbar_info">
+					<li><i class="ti-mobile" aria-hidden="true"></i><a href="tel:+27126662020">012 666 2020</a></li>
+					<li><i class="ti-email" aria-hidden="true"></i><a href="mailto:info@incusdata.com">info@incusdata.com</a></li>
+					<li class="topbar_hours"><i class="ti-time" aria-hidden="true"></i>Mon–Thu 08:00–16:30 &middot; Fri 08:00–16:00</li>
+				</ul>
+				<ul class="topbar_social">
+					<li><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+					<li><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+					<li><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- END TOP BAR -->
+
+		<!-- START HEADER -->
+		<header class="incus_header" id="site-header">
+			<div class="container header_inner">
+				<a class="header_logo" href="../index.html" aria-label="Incus Data – home">
+					<img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60">
+				</a>
+				<nav class="main_nav" aria-label="Main menu">
+					<ul class="nav_list"><li class="nav_item has_dd"><a class="nav_link" href="../courses.html" aria-haspopup="true">Courses<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li></ul><ul class="dd_foot"><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></div></li><li class="nav_item"><a class="nav_link" href="../schedule.html">Schedule</a></li><li class="nav_item has_dd"><a class="nav_link" href="../about.html" aria-haspopup="true">About<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel"><ul><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></div></li><li class="nav_item has_dd"><a class="nav_link" href="../resources.html" aria-haspopup="true">Resources<i class="ti-angle-down" aria-hidden="true"></i></a><div class="dd_panel dd_wide"><ul><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li></ul><ul class="dd_foot"><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></li><li class="nav_item is_active"><a class="nav_link" href="../blog.html">Blog</a></li><li class="nav_item"><a class="nav_link" href="../contact.html">Contact</a></li></ul>
+				</nav>
+				<div class="header_actions">
+					<a href="../contact.html" class="btn_one header_cta">Get a quote</a>
+				</div>
+				<ul class="mobile_menu"><li><a href="../courses.html">Courses</a><ul class="sub-menu"><li><a href="../courses/java-courses.html">Java</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/oo-design.html">Design and Architecture</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses.html">Complete course list</a></li><li><a href="../courses/custom-courses.html">Custom courses</a></li></ul></li><li><a href="../schedule.html">Schedule</a></li><li><a href="../about.html">About</a><ul class="sub-menu"><li><a href="../about.html">About Incus Data</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Training Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li></ul></li><li><a href="../resources.html">Resources</a><ul class="sub-menu"><li><a href="../resources/testimonials.html">Course Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Live Virtual Classroom</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Importance of Prerequisites</a></li><li><a href="../resources/mict-accreditation.html">MICT Accreditation</a></li><li><a href="../faq.html">FAQ</a></li></ul></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li class="mm_contact"><a href="tel:+27126662020">Call 012 666 2020</a></li><li class="mm_contact"><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">WhatsApp us</a></li><li class="mm_cta"><a href="../contact.html">Get a quote</a></li></ul>
+			</div>
+		</header>
+		<!-- END HEADER -->
+		<main id="main">
+
+		<!-- START PAGE HEADER -->
+		<section class="page_head">
+			<div class="container">
+				<nav class="ph_crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li><span aria-current="page">Creating a Relocatable Apache 2.4 with PHP 7.2</span></li></ol></nav>
+				<div class="ph_row">
+					<div class="ph_main"><h1>Creating a Relocatable Apache 2.4 with PHP 7.2</h1></div>
+					
+				</div>
+			</div>
+		</section>
+		<!-- END PAGE HEADER -->
+
+	<!-- START BLOG -->
+	<section class="blog-page section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 col-sm-12 col-xs-12">
+					<div class="arti_single">
+						<div class="arti_img_two"><img src="../assets/img/uploads/2019/06/portable-apache-1-1.webp" class="img-fluid" alt="Creating a Relocatable Apache 2.4 with PHP 7.2" /></div>
+						<div class="post_meta"><span><i class="ti-calendar"></i> 25 Jun 2019</span><span><i class="ti-folder"></i> <a href="category/software-tools.html">Software and Tools</a></span></div>
+						<div class="arti_content incus-content">
+<p>Several packaged versions of Apache and PHP (often bundled together with MariaDB or MySQL) are avail­able. You may, however, want more control, or to understand how to create your own version. This document describes the process to create a relocatable (portable) de­vel­op­ment environment with Apache and PHP.</p>
+<h6>REQUIREMENTS — <em>You will need the following knowledge and/or functionality…</em></h6>
+<ul>
+<li>General Windows command-line experience. Administrator rights are not required.</li>
+<li>Access to the internet for downloading files and <a href="http://www.7-zip.org/" rel="noopener" target="_blank">7-zip</a> to extract them.</li>
+</ul>
+<p>Due to changes in the Visual C++ runtime library versions and structure, you must make sure that all the executables and DLLs you down­load are compiled with the <em>same</em> version of Visual C++. You can choose between VC++11 (came with Visual Studio 2012), and VC++14/15/16 (<a href="https://www.visualstudio.com/vs/cplusplus/" rel="noopener" target="_blank" title="Microsoft — Visual Studio™ Home">Visual Studio 2015/2017/2019</a> or <a href="http://landinghub.visualstudio.com/visual-cpp-build-tools" rel="noopener" target="_blank" title="Microsoft — Visual Studio™ Build Tools Home">Visual Studio Build Tools 2015/2017/2019</a>).</p>
+<p><a href="http://windows.php.net/download#php-7.3" rel="noopener" target="_blank" title="PHP — Downloads - PHP 7.2">Official PHP 7.3</a> compiled with VC++14, or VC++15 can be used, but must be com­pat­ib­le with the com­pi­ler used for Apache. VC++14 dlls are compatible with VC++15, and VC++16.</p>
+<p>You also need to choose whether to use 32-bit (<code>x86</code> / <code>i686</code>) or 64-bit (<code>x64</code> / <code>amd64</code>) versions of <em>everything</em> — you can­not mix 32-bit and 64-bit ver­sions. This docu­ment will focus on 64-bit, but as long as you replace all 64-bit downloads with the corresponding 32-bit downloads, the instructions will remain the same.</p>
+<p>In all cases, you will require the appropriate (VS2015/VS2017/VS2019) <a href="https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads" rel="noopener" target="_blank" title="Microsoft — Visual C/C++ Redistributable Runtime">vcredist_x86/x64</a> re­dis­tri­bu­tab­le run­time li­bra­ry (<a href="https://aka.ms/vs/16/release/VC_redist.x64.exe" rel="noopener" target="_blank"><strong><code>VC_redist.x64.exe</code></strong></a> or <a href="https://aka.ms/vs/16/release/VC_redist.x86.exe" rel="noopener" target="_blank"><strong><code>VC_redist_x86.exe</code></strong></a>). This may already be installed on your system, but it will not cause problems if you try to re-install it.</p>
+<p>In summary, we focus on: VC++16; Apache 2.4.39; PHP 7.3.6 — all 64-bit. Although PHP is compiled with VC++15, and Apache with VC++16, this will not be an issue.</p>
+<h2>Download Binaries</h2>
+<p>Create a directory anywhere, e.g. <code>D:\rxapache</code>. You can choose any name, but it should not contain spaces, to avoid potential issues. Subdirectories of this <code>rxapache</code> directory will contain the various components. We will refer to this directory as your <code>rxapache</code> dir­ec­tory (the <code>rx</code> is our convention for relocatable AKA <a href="https://en.wikipedia.org/wiki/Portable_application" rel="noopener" target="_blank" title="Wikipedia — Portable Applications">“portable” applications</a>).</p>
+<h2>Download &amp; Unzip Apache</h2>
+<p>The recommended build of Apache for Windows can be found on <a href="https://www.apachelounge.com/" rel="noopener" target="_blank" title="Apache Lounge — Home">Apache Lounge</a>. Navigate to the <a href="https://www.apachelounge.com/download/" rel="noopener" target="_blank" title="Apache Lounge — Releases Download">VC16 Windows Binaries</a> page, and download the <a href="https://www.apachelounge.com/download/VC15/binaries/httpd-2.4.37-Win64-VC15.zip" rel="noopener" target="_blank" title="Apache Lounge — httpd-2.4.37-Win64-VC15.zip">Apache 2.4.39</a> 64-bit binary (or newer version). You may also want to download the <a href="https://www.apachelounge.com/download/" rel="noopener" target="_blank" title="Apache Lounge — Releases Download">extra modules</a> on the same page if you are familiar with them, but you do not need to. This setup does not require extra modules; you may need them for your own pur­poses, however.</p>
+<p>Extract the down­loaded <code>httpd-2.4.39-win64-VC15.zip</code> file to the <code>rxapache</code> directory. Rename the resulting <code>Apache24</code> directory to <code>apa</code> (we like 3-letter directory names). The <code>ReadMe.txt</code> and version files can be deleted if you so choose, but will not interfere in any way.</p>
+<h3>Apache Modules</h3>
+<p>Optional: For each additional module you want to use, extract the individual <code>*.so</code> file from each of the downloaded files to the <code>apa\modules</code> directory. Personally, we generally extract all of them, except for the <code>mod_security</code> <code>*.so</code> files. For those interested, the <a href="https://en.wikipedia.org/wiki/Apache_Tomcat" rel="noopener" target="_blank" title="Wikipedia — Apache Tomcat">Apache Tomcat</a> connector module is called <code>mod_jk-1.2.26</code>.</p>
+<h2>Download &amp; Unzip PHP</h2>
+<p>Download the <a href="http://windows.php.net/downloads/releases/php-7.3.6-Win32-VC15-x64.zip" rel="noopener" target="_blank" title="PHP — php-7.3.6-Win32-VC15-x64.zip">VC15 x64 Thread Safe</a>, or newer 7.3.xx version, from the <a href="http://windows.php.net/download" rel="noopener" target="_blank" title="PHP — Downloads Page">PHP 7.3</a> download page; then, create a <code>php</code> directory inside <code>rxapache</code>, and unzip the down­load­ed PHP file into this directory.</p>
+<p>For PHP debugging, download the <a href="https://windows.php.net/downloads/pecl/releases/xdebug/2.7.2/" rel="noopener" target="_blank" title="PECL — XDebug 2.7.2 Download">xdebug 2.7.2</a> extension. A later ver­sion may also work. Extract the XDebug-supplied <code>php_xdebug.dll</code> file, and op­tion­al­ly, the <code>php_xdebug.pdb</code> file, to the <code>ext</code> di­rec­to­ry, under the <code>php</code> di­rec­to­ry. In other words, in the <code>D:\rxapache\php\ext\</code> di­rec­to­ry.</p>
+<h3>PHP Extensions</h3>
+<p>The <a href="http://www.imagemagick.org/script/index.php" rel="noopener" target="_blank" title="ImageMagick — Home Page">ImageMagick</a> extension, (<a href="http://windows.php.net/downloads/pecl/releases/imagick/3.4.4" rel="noopener" target="_blank" title="PECL — ImageMagick 3.4.4 Direcory">imagick 3.4.4</a>) can be useful. Download the <a href="https://windows.php.net/downloads/pecl/releases/imagick/3.4.4/php_imagick-3.4.4-7.3-ts-vc15-x64.zip" rel="noopener" target="_blank" title="PECL — ImageMagick 3.4.4 / 7.3-ts-vc15-x64 zip">Thread Safe VC15 x64 3.4.4</a> version. Copy all <code>*.dll</code> and <code>*.pdb</code> files (the <code>*.pdb</code> files are optional) to the <code>php\ext</code> directory inside <code>rxapache</code>. This extension requires <a href="http://windows.php.net/downloads/pecl/deps/" rel="noopener" target="_blank" title="PECL — Dependencies directory">dependencies</a>, specifically, the <a href="https://windows.php.net/downloads/pecl/deps/ImageMagick-7.0.7-11-vc15-x64.zip" rel="noopener" target="_blank" title="PECL — Dependencies / ImageMagick-7.0.7-11-vc15-x64.zip">ImageMagick 7</a> zip file. This can be used with­out PHP, so create an <code>rxapache\utl</code> directory, and under <em>that</em>, an <code>imagick</code> directory. Now extract the <code>bin\*</code> files from the ImageMagick zip file, to the <code>imagick</code> directory.</p>
+<p>Several other <a href="https://pecl.php.net/" rel="noopener" target="_blank" title="PECL — Home Page">PECL</a> (PHP Extension Community Library) modules <a href="http://windows.php.net/downloads/pecl/releases/" rel="noopener" target="_blank" title="PECL — Windows Binary Releases">compiled for Windows</a> are avail­able, but each will have separate, and potentially different, requirements.</p>
+<h3>PHP Manual</h3>
+<p>The <a href="http://php.net/download-docs.php" rel="noopener" target="_blank" title="PHP — Documentation / Manual Download">PHP Manual</a> can be down­load­ed in several formats, and is useful to include. We have chosen to download the <a href="http://php.net/get/php_manual_en.tar.gz/from/a/mirror" rel="noopener" target="_blank" title="PHP — Manual in Many HTML Files Format">Many HTML files</a> version. Make the main web site directory called <code>www</code> under <code>rxapache</code>. Make another directory under <code>www</code> called <code>php</code> for miscellaneous PHP-related files. Extract the down­loaded <code>php_manual.en.tar.gzip</code> file contents to the <code>php</code> subdirectory under the <code>www</code> directory. Then, rename the ex­tract­ed di­rec­to­ry: <code>php-chunked-xhtml</code>, to <code>doc</code>, so that you now have: <code>D:\rxapache\www\php\doc</code>.</p>
+<p><strong>NOTE</strong> — <strong><em>PHP Manual Alternatives</em></strong></p>
+<p>The PHP manual, once extracted, is quite big, so only download and extract it if you really need it. The <a href="https://en.wikipedia.org/wiki/Microsoft_Compiled_HTML_Help" rel="noopener" target="_blank" title="Wikipedia — Microsoft Compiled HTML Help">CHM</a> version of the help on the <a href="http://php.net/download-docs.php" rel="noopener" target="_blank" title="PHP — Documentation / Manual Download">PHP Documentation</a> page, is generally more convenient; plus it has an index, which makes for quick lookups. Another ex­cel­lent alternative is to use the <a href="https://zealdocs.org/" rel="noopener" target="_blank" title="Zeal — Offline Documentation Viewer">Zeal</a> offline documentation viewer; Zeal also offers a “portable” version.</p>
+<p>If you followed all the above instructions, your directory structure should be as follows:</p>
+<pre><code>      d:\rxapache
+      ├───apa
+      │   ├───bin
+      │   ├───cgi-bin
+      │   ├───conf
+      │   │   ├───extra
+      ┆   ┆   ┆
+      ├───log
+      ├───php
+      │   ├───dev
+      │   ├───ext
+      ┆   ┆   ┆
+      ├───tmp
+      ├───utl
+      │   └───imagick
+      └───www
+          └───php
+              └───doc
+                  └───images</code></pre>
+<h2>Configuration</h2>
+<p>Several configuration files must be edited. For PHP, this only involves one file, but for Apache, several files need to be modified (and an extra file for PHP created).</p>
+<h2>PHP Configuration</h2>
+<p>Inside the <code>rxapache\php</code> directory, you will find a <code>php.ini-development</code> file. Copy this to <code>php.ini</code>, and open in an editor.</p>
+<p>The <code>xdebug</code> extension requires an absolute path. Just under the <code>[PHP]</code> tag in the <code>php.ini</code> file, add:</p>
+<pre><code>   zend_extension = "${rxPHP_BASE}\php\ext\php_xdebug.dll"</code></pre>
+<p>If you have a release or beta version, its name might be different, and you should change the above line accordingly.</p>
+<p>Configure PHP to save its log file in the same directory as Apache's log files, relative to the <code>httpd.exe</code> process. Search for a commented line: <code>;error_log = …</code>, then change it by removing the comment and change the value:</p>
+<pre><code>   error_log = "..\log\php_errors.log"</code></pre>
+<p>Save PHP session files in a <code>tmp</code> directory, relative to the <code>rxapache</code> directory.</p>
+<pre><code>   session.save_path = "${rxPHP_BASE}\tmp"</code></pre>
+<p>In order for PHP to display errors in HTML, and create references to functions locally, ensure the following three settings are enabled and set:</p>
+<pre><code>   html_errors = On
+   docref_root = "/php/doc/"
+   docref_ext = .html</code></pre>
+<p><strong>NOTICE</strong> — <strong><em>PHP Manual HTML Files</em></strong></p>
+<p>If you decided not to download and extract the <a href="#php-manual">PHP Manual</a> as explained above, then you should omit setting the two <code>docref…</code> configuration variables.</p>
+<p>If you want to use PHP to run a Wiki, like <a href="https://www.dokuwiki.org/dokuwiki" rel="noopener" target="_blank">DokuWiki</a> (see the <a href="https://www.dokuwiki.org/install:php" rel="noopener" target="_blank">DokuWiki recommendations</a>), you may want to consider increasing some upload limits. Just reconsider these settings if you intend to use this for a public server.</p>
+<pre><code>   post_max_size = 32M
+   file_uploads = On
+   upload_max_size = 256M
+   max_input_vars = 10000
+   memory_limit = 128M</code></pre>
+<p>PHP does not seem to find extensions in the standard directory by default, so set it explicitly:</p>
+<pre><code>   extension_dir = "ext"</code></pre>
+<p>Enable the relevant extensions. The extensions required will depend on your personal preferences and intended use. We enabled the following extensions to ensure that we can use DokuWiki, or because we expect them to be useful for other purposes:</p>
+<pre><code>   extension=php_bz2.dll
+   extension=php_curl.dll
+   extension=php_fileinfo.dll
+   extension=php_gd2.dll
+   extension=php_openssl.dll
+   extension=php_soap.dll
+   extension=php_sockets.dll
+   extension=php_sqlite3.dll
+   extension=php_xmlrpc.dll</code></pre>
+<p>We have now finished the PHP configuration. We must still enable the Apache PHP module, but that is part of the Apache configuration below.</p>
+<h2>Apache Configuration</h2>
+<p>As with the PHP configuration, the settings described here are suitable for <em>local</em> development, and not necessarily for a public server.</p>
+<p>In the <code>rxapache\apa\conf\extra</code> directory, create a <code>httpd-php7.conf</code> file to enable PHP7 as an Apache module. This must contain the following:</p>
+<pre><code>   LoadModule php7_module "../php/php7apache2_4.dll"
+   AddType application/x-httpd-php-source .phps
+   AddType application/x-httpd-php .php .php5 .php7 .phtml
+   PHPIniDir "../php"</code></pre>
+<p>The default Apache configuration file is <code>httpd.conf</code>, inside the <code>apa\conf</code> directory. Open this file with an editor to modify some settings.</p>
+<p>Apache determines many defaults from the <code>ServerRoot</code> setting. Although we can set it up on the command line as an argument to <code>httpd.exe</code>, it is easier to set it here:</p>
+<pre><code>   ServerRoot ${rxApa_BASE}/apa</code></pre>
+<p>Let Apache listen on all IPV4 addresses, and the chosen port. This is useful for the <code>ServerName</code> setting as well (although you can change it to your actual server name):</p>
+<pre><code>   Listen 0.0.0.0:${rxApa_PORT}
+   Listen 127.0.0.1:${rxApa_PORT}
+   ServerName 0.0.0.0:${rxApa_PORT}
+   HostnameLookups Off</code></pre>
+<p>The <code>DocumentRoot</code> is the “main web site” directory, i.e., the directory you get with <code>/</code> in the URL. To allow for <code>.htaccess</code> files to over­ride settings, the <code>AllowOverride</code> must be set to <code>All</code>. The <code>ExecCGI</code> is not necessary if you do not intend to run CGI (<code>.exe</code> for example) pro­grams. It is not required for PHP.</p>
+<pre><code>   DocumentRoot "${rxApa_BASE}/www"
+   &lt;Directory "${rxApa_BASE/www"&gt;
+      Options Indexes FollowSymLinks ExecCGI
+      AllowOverride All
+      Require all granted
+   &lt;/Directory&gt;</code></pre>
+<p>In the section starting with <code>&lt;IfModule mime_module&gt;</code>, add or enable (uncomment) the following:</p>
+<pre><code>   AddEncoding x-compress .Z
+   AddEncoding x-gzip .gz .tgz
+   …
+   AddType application/font-woff .woff
+   AddType application/font-sfnt .ttf
+   …
+   AddHandler cgi-script .cgi
+   AddHandler cgi-script .exe
+   AddHandler cgi-script .cmd
+   AddHandler cgi-script .py
+   AddHandler cgi-script .pl
+   …
+   AddType text/html .shtml
+   AddOutputFilter INCLUDES .shtml</code></pre>
+<p>Not all the above setting are mandatory, specifically:</p>
+<ul>
+<li>If you are not using CGI, none of the <code>AddHandler</code> lines are necessary.</li>
+<li>The last two lines control server-side includes. This is not common anymore and can be safely omitted.</li>
+<li>For Python CGI scripts, you may want to expose the follow environment variables (at the top level of the config file, somewhere after the <code>ServerName</code> setting):<br/>
+<code>PassEnv PYTHONPATH</code><br/>
+<code>SetEnv PYTHONUNBUFFERED 1</code></li>
+</ul>
+<p>For nice (<em>fancy</em>) directory listings, optionally include the <code>autoindex</code> module's configuration file. The <code>httd-info.conf</code> and <code>httpd-manual.conf</code> includes are also optional.</p>
+<pre><code>   Include conf/extra/httpd-autoindex.conf
+   Include conf/extra/httpd-info.conf
+   Include conf/extra/httpd-manual.conf
+   Include conf/extra/httpd-default.conf
+   &lt;IfModule proxy_html_module&gt;
+      Include conf/extra/proxy-html.conf
+   &lt;/IfModule&gt;
+   Include conf/extra/httpd-php7.conf</code></pre>
+<p>The default Apache modules are fine. As a minimum, you should enable the following extra modules:</p>
+<pre><code>   LoadModule rewrite_module modules/mod_rewrite.so
+   LoadModule info_module modules/mod_info.so
+   LoadModule status_module modules/mod_status.so</code></pre>
+<h3>Manual &amp; Status</h3>
+<p>References to <code>manual</code> in the <code>httpd-manual.conf</code> file, can be changed to a less generic name; we like: <code>apache-manual</code>. For consistency, the <code>server-info</code> and <code>server-status</code> names (only in the <code>&lt;Location…&gt;</code> tags), should be changed to <code>apache-info</code> and <code>apache-status</code> re­spec­tive­ly, in the <code>httpd-info.conf</code> file.</p>
+<pre><code>   # conf/extra/httpd-info.conf
+   &lt;Location /apache-status&gt; …
+   &lt;Location /apache-info&gt; …</code></pre>
+<p>The <code>AliasMatch</code>, and <code>&lt;Directory…&gt;</code> setting must be made relocateable:</p>
+<pre><code>   # conf/extra/httpd-manual.conf
+   AliasMatch ^/apache-manual(…)?$ "${rxApa_BASE}/apa/manual$1"
+   &lt;Directory "${rxApa_BASE}/apa/manual"&gt;
+   …
+       SetEnvIf Request_URI ^/apache-manual(…)/ prefer-language=$1
+       RedirectMatch 301 ^/apache-manual(…)?$ /apache-manual/$1$2</code></pre>
+<p>The result is <code>/apache-manual</code>, <code>/apache-info</code> and <code>/apache-status</code> URLs you can use.</p>
+<h3>Autoindex</h3>
+<p>The <code>httpd-autoindex.conf</code> must also be made relocateable:</p>
+<pre><code>   # conf/extra/httpd-autoindex.conf
+   Alias /icons/ "${rxApa_BASE}/apa/icons/"
+   &lt;Directory "${rxApa_BASE}/apa/icons"&gt;…</code></pre>
+<p>Now all references to <code>/icons</code> will point to the correct directory.</p>
+<h2>Batch Files</h2>
+<p>The following Command Prompt batch files (<code>.cmd</code>) create the appropriate environment variables used in the configuration files above, and start or stop the server.</p>
+<h2>Environment &amp; PATH</h2>
+<p>The <strong><code>rxapache-env.cmd</code></strong> batch file is called by the others to set the environment variables and <code>PATH</code>. It can be run from an existing <code>cmd.exe</code> instance. It will also change the prompt to show that the settings are in effect.</p>
+<h5><strong><code>rxapache-env.cmd</code></strong> — <strong><em>Set Apache Environment</em></strong></h5>
+<pre><code>@echo off &amp; setlocal enableextensions
+:: Set Apache &amp; PHP environment (also PATH). Does not open a new Cmd
+:: Prompt instance. Once this batch file has been executed in an
+:: existing Command Prompt, simply running `httpd.exe` should start
+:: Apache correctly, assuming the required settings have been made in
+:: `php.ini` &amp; `httpd.conf`.
+::
+:: LICENCE: MIT — https://opensource.org/licenses/MIT
+endlocal
+:: Get this batch file's directory, and strip trailing backslash. All
+:: other paths are set relative to this variable. Apache wants forward
+:: slashes, and PHP configurations prefer backslashes on Windows. These
+:: variables are used in the `php.ini`, `extras\httpd-php5.conf` and
+:: `httpd.conf` files to provide portablility.
+set rxPHP_BASE=%~dp0
+set rxPHP_BASE=%rxPHP_BASE:~0,-1%
+set rxApa_BASE=%rxPHP_BASE:\=/%
+:: Set the preferred Port for Apache to listen to. This can be changed.
+set rxApa_PORT=8182
+:: Prefix some directories to the current `PATH` variable.
+set PATH=%rxPHP_BASE%\utl;%rxPHP_BASE%\utl\imagick;%PATH%
+set PATH=%rxPHP_BASE%\apa\bin;%rxPHP_BASE%\php;%rxPHP_BASE%\php\ext;%PATH%
+:: Change the prompt to show the Apache &amp; PHP environment is active.
+set PROMPT=[rxApache+PHP7] $p$_$g$s
+:EXIT</code></pre>
+<h2>Apache Console</h2>
+<p>The <strong><code>rxapache-cmd.cmd</code></strong> batch file is suitable for “double-clicking” from a file manager, and will open a new Command Prompt console, with the appropriate environment variables and path set. The prompt is modified to reflect the configuration.</p>
+<h5><strong><code>rxapache-cmd.cmd</code></strong> — <strong><em>New Command Prompt with Relocateable Apache Environment</em></strong></h5>
+<pre><code>@echo off &amp; setlocal enableextensions
+:: Opens new Command Prompt window with Apache+PHP environment and PATH
+::
+:: LICENCE: MIT — https://opensource.org/licenses/MIT
+setlocal enabledelayedexpansion
+:: The following batch file only sets the environment and PATH.
+call %~dp0rxapache-env.cmd
+:: Open a new command prompt window, with appropriate title
+:: (notice trailing space after `$p$_$g `).
+set PROMPT=[rxApache+PHP7] $p$_$g 
+start "rxApache+PHP7 [%rxApa_PORT%]" /D %rxPHP_BASE% cmd.exe /K "httpd ^-v &amp; php -v"
+goto :EXIT
+:EXIT
+endlocal</code></pre>
+<h2>Start Apache</h2>
+<p>The <strong><code>rxapache-start.cmd</code></strong> batch file is used to start Apache in a minimised console. It calls the above <code>rxapache-env.cmd</code> batch file.</p>
+<h5><strong><code>rxapache-start.cmd</code></strong> — <strong><em>Start Apache Server</em></strong></h5>
+<pre><code>@echo off &amp; setlocal enableextensions
+:: Opens new minimised Command Prompt window with running Apache+PHP
+::
+:: LICENCE: MIT — https://opensource.org/licenses/MIT
+setlocal enabledelayedexpansion
+:: The following batch file only sets the environment and PATH.
+call %~dp0rxapache-env.cmd
+:: Open a new command prompt window, with appropriate title.
+start "rxApache+PHP7 [%rxApa_PORT%]" /D %rxPHP_BASE% /MIN httpd -e info -w
+endlocal</code></pre>
+<h2>Stop Apache</h2>
+<p>The <strong><code>rxapache-stop.cmd</code></strong> batch file is used to stop the Apache server. Apache saves the process ID of the executable in the <code>logs</code> dir­ec­tory, under the name <code>httpd.pid</code>. This can be passed to the standard Windows utility <code>taskkill.exe</code>.</p>
+<h5><strong><code>rxapache-stop-cmd</code></strong> — <strong><em>Stop Apache Server</em></strong></h5>
+<pre><code>@echo off &amp; setlocal enableextensions
+:: Stops running Apache from `httpd.pid` file in `logs` directory.
+::
+:: LICENCE: MIT — https://opensource.org/licenses/MIT
+setlocal enabledelayedexpansion
+:: The following batch file only sets the environment and PATH.
+call %~dp0rxapache-env.cmd
+if not exist "%rxPHP_BASE%\apa\logs\httpd.pid" (
+   echo.
+   echo Cannot find running Apache (no %rxPHP_BASE%\apa\logs\httpd.pid^)
+   goto EXIT
+   )
+set /p rxApa_HTTPD=&lt;%rxPHP_BASE%\apa\logs\httpd.pid
+taskkill /PID %rxApa_HTTPD%
+:EXIT
+endlocal</code></pre>
+<p>You could alternatively consider just placing <code>apachectl stop</code> in this batch file. If it works for you, it certainly will be much simpler.</p>
+<h2>Conclusion</h2>
+<p>Finally! You now have a working Apache, as long as you followed the instructions without errors. You can now create HTML and PHP files in <code>rxapache\www</code>, or subdirectories under it. To test your new Apache web server, you can place the following in a <code>phpinfo.php</code> file under <code>www</code>, and navigate to it in your browser (<code>http://localhost:8182/phpinfo.php</code> if you used the same port settings above). It should show all PHP configuration settings and loaded module information.</p>
+<h5><strong><code>phpinfo.php</code></strong> — <strong><em>Traditional PHP Test</em></strong></h5>
+<pre><code>&lt;?php phpinfo(); ?&gt;</code></pre>
+<p>If not, make sure the server is running, that you are using the correct port, and that the URL is cor­rect. Otherwise, retrace your steps or investigate the log files.</p>
+<p><strong>WARNING</strong> — <strong><em>Do Not Use in Production</em></strong></p>
+<p>A final reminder that this is a <em>development</em> setup on a <em>local network</em>. Do not run this configuration on a public IP address. Apart from configuration, it is perfectly viable as a public server, provided you make the configuration more secure.</p>
+						</div>
+						<div class="post_tags tag"><span>apache</span><span>portable software</span><span>web development</span></div>
+						<div class="share_sp">
+							<h4>Share</h4>
+							<ul>
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fincusdata.com%2Fblog%2Fcreating-a-relocatable-apache-2-4-with-php-7-2" target="_blank" rel="noopener"><span class="ti-facebook"></span> Facebook</a></li>
+								<li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fcreating-a-relocatable-apache-2-4-with-php-7-2" target="_blank" rel="noopener"><span class="ti-linkedin"></span> LinkedIn</a></li>
+								<li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fincusdata.com%2Fblog%2Fcreating-a-relocatable-apache-2-4-with-php-7-2&amp;text=Creating%20a%20Relocatable%20Apache%202.4%20with%20PHP%207.2" target="_blank" rel="noopener"><span class="ti-twitter"></span> X / Twitter</a></li>
+								<li><a href="https://wa.me/?text=Creating%20a%20Relocatable%20Apache%202.4%20with%20PHP%207.2%20https%3A%2F%2Fincusdata.com%2Fblog%2Fcreating-a-relocatable-apache-2-4-with-php-7-2" target="_blank" rel="noopener"><span class="ti-comment"></span> WhatsApp</a></li>
+							</ul>
+						</div>
+					</div><!-- END ARTI SINGLE  -->
+					<div class="post_nav row">
+						<div class="col-6"></div>
+						<div class="col-6 text-end"><a href="everyone-needs-training.html"><small>Next post &raquo;</small><br>It’s Not Actually a Bug</a></div>
+					</div>
+				</div><!-- END COL-->
+				<div class="col-lg-4 col-sm-12 col-xs-12">
+						<div class="sidebar-post">
+							<div class="newsletter-form">
+								<h4>Coding Matters</h4>
+								<p>Weekly tips and thoughts on programming, training and technology from the Incus Data team.</p>
+								<a class="btn_one" href="../contact.html">Ask about a course</a>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Recent posts</h4></div>
+							<div class="single_popular">
+								<a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html"><img src="../assets/img/uploads/santa-smart-glasses.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-santa-smart-glasses-and-scientific-milkshakes.html">Coding Matters: Santa, Smart Glasses and Scientific Milkshakes</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-is-your-fridge-happy.html"><img src="../assets/img/uploads/smart-fridge.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-is-your-fridge-happy.html">Coding Matters: Is Your Fridge Happy?</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-counting-days-and-other-mysteries.html"><img src="../assets/img/uploads/counting-mysteries.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-counting-days-and-other-mysteries.html">Coding Matters: Counting Days and Other Mysteries</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html"><img src="../assets/img/uploads/robo-dog-walking.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-robot-dogs-super-dogs-and-spy-roaches.html">Coding Matters: Robot Dogs, Super Dogs and Spy Roaches</a></h5>
+							</div><div class="single_popular">
+								<a href="coding-matters-ainglish-as-she-is-generated.html"><img src="../assets/img/uploads/ainglish.webp" alt="" loading="lazy" /></a>
+								<h5><a href="coding-matters-ainglish-as-she-is-generated.html">Coding Matters: AInglish as She is Generated</a></h5>
+							</div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Categories</h4></div>
+							<div class="single_category"><ul><li><a href="category/security-and-ethics.html"><span class="cw_name">Ethics and Quality</span> <span class="cw_n">31</span></a></li><li><a href="category/miscellaneous.html"><span class="cw_name">Other Thoughts</span> <span class="cw_n">141</span></a></li><li><a href="category/programming.html"><span class="cw_name">Programming</span> <span class="cw_n">208</span></a></li><li><a href="category/software-tools.html"><span class="cw_name">Software and Tools</span> <span class="cw_n">10</span></a></li><li><a href="category/thoughts-on-ai.html"><span class="cw_name">Thoughts on AI</span> <span class="cw_n">34</span></a></li><li><a href="category/training.html"><span class="cw_name">Training</span> <span class="cw_n">42</span></a></li><li><a href="category/security.html"><span class="cw_name">Web App Security</span> <span class="cw_n">36</span></a></li></ul></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="tag"><div class="sidebar_title"><h4>Popular topics</h4></div><span>tip</span><span>Java programming</span><span>design patterns</span><span>design principles</span><span>security</span><span>Java</span><span>programming</span><span>training</span><span>ethics</span><span>gang of four</span><span>modularity</span><span>module</span><span>testing</span><span>SOLID</span></div>
+						</div>
+						<div class="sidebar-post">
+							<div class="sidebar_title"><h4>Follow us</h4></div>
+							<div class="single_social"><ul>
+								<li><div class="social_item b_facebook"><a href="https://www.facebook.com/incusdata" target="_blank" rel="noopener"><i class="fa fa-facebook"></i><span class="item-list">Facebook</span></a></div></li>
+								<li><div class="social_item b_twitter"><a href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i><span class="item-list">LinkedIn</span></a></div></li>
+							</ul></div>
+						</div>
+				</div><!--- END COL -->
+			</div><!-- END ROW-->
+		</div><!-- END CONTAINER-->
+	</section>
+	<!-- END BLOG -->
+
+		</main>
+
+		<!-- START FOOTER -->
+		<div class="footer section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<a href="../index.html"><img src="../assets/img/brand/logo.png?v=202611282319" alt="Incus Data Programming Courses" width="306" height="60"></a>
+							<p>At Incus Data, we believe coding matters. We have trained developers and engineers for more than 30 years, with live virtual instructor-led programming courses.</p>
+							<div class="social_profile">
+								<ul>
+									<li><a class="f_facebook" href="https://www.facebook.com/incusdata" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a class="f_linkedin" href="https://www.linkedin.com/company/incus-data-pty-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+									<li><a class="f_instagram" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!--- END COL -->
+					<div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Courses</h4><ul><li><a href="../courses/java-courses.html">Java Programming</a></li><li><a href="../courses/c-and-cplusplus.html">C and C++</a></li><li><a href="../courses/python-and-csharp.html">Python and C#</a></li><li><a href="../courses/web-development.html">Web Development</a></li><li><a href="../courses/oo-design.html">OO and Design</a></li><li><a href="../courses/sql.html">SQL</a></li><li><a href="../courses/other.html">Linux</a></li><li><a href="../courses/custom-courses.html">Custom Courses</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>About</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../about/people.html">Our People</a></li><li><a href="../about/philosophy.html">Our Philosophy</a></li><li><a href="../about/photo-gallery-venue.html">Gallery</a></li><li><a href="../about/legal.html">Legal Compliance</a></li><li><a href="../about/website-policy.html">Website Policy</a></li><li><a href="../blog.html">Blog</a></li></ul></div></div><div class="col-lg-2 col-sm-6 col-xs-12"><div class="single_footer"><h4>Resources</h4><ul><li><a href="../resources/testimonials.html">Testimonials</a></li><li><a href="../resources/course-road-map.html">Course Road Map</a></li><li><a href="../resources/virtual-training.html">Virtual Training</a></li><li><a href="../resources/course-prices.html">Course Prices</a></li><li><a href="../resources/certification-and-exams.html">Certification and Exams</a></li><li><a href="../resources/prerequisites.html">Prerequisites</a></li><li><a href="../faq.html">FAQ</a></li></ul></div></div>
+					<div class="col-lg-3 col-sm-6 col-xs-12">
+						<div class="single_footer">
+							<h4>Contact Info</h4>
+							<div class="sf_contact"><span class="ti-map"></span><p>217 Lochner Road, Raslouw, 0157</p></div>
+							<div class="sf_contact"><span class="ti-mobile"></span><p><a href="tel:+27126662020">012 666 2020</a> (office)</p></div>
+							<div class="sf_contact"><span class="ti-comment"></span><p><a href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener">Contact us on WhatsApp</a></p></div>
+							<div class="sf_contact"><span class="ti-email"></span><p><a href="mailto:info@incusdata.com">info@incusdata.com</a></p></div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</div>
+		<!-- END FOOTER -->
+
+		<!-- START FOOTER COPYRIGHT -->
+		<div class="foot_copy">
+			<div class="footer_copyright">
+				<p>&copy; 2026 Incus Data (Pty) Ltd. All rights reserved. &bull; <a href="../about/legal.html">Legal</a> &bull; <a href="../about/website-policy.html">Website policy</a></p>
+				<p class="theme_credit">Template by <a href="https://bestwpware.com/" target="_blank" rel="noopener">Bestwpware</a> &bull; Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+			</div>
+		</div>
+		<!-- END FOOTER COPYRIGHT -->
+		<a class="wa_float" href="https://wa.me/27766947705?text=Good%20day.%20I%20am%20interested%20in%20a%20course." target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+		
+
+		<!-- Latest jQuery -->
+		<script src="../assets/js/jquery-1.12.4.min.js"></script>
+		<!-- Latest compiled and minified Bootstrap -->
+		<script src="../assets/bootstrap/js/bootstrap.min.js"></script>
+		<!-- modernizer JS -->
+		<script src="../assets/js/modernizr-2.8.3.min.js"></script>
+		<!-- jquery-simple-mobilemenu.min -->
+		<script src="../assets/js/jquery-simple-mobilemenu.js"></script>
+		<!-- owl-carousel min js  -->
+		<script src="../assets/owlcarousel/js/owl.carousel.min.js"></script>
+		<!-- magnific-popup js -->
+		<script src="../assets/js/jquery.magnific-popup.min.js"></script>
+		<!-- countTo js -->
+		<script src="../assets/js/jquery.inview.min.js"></script>
+		<!-- scrolltopcontrol js -->
+		<script src="../assets/js/scrolltopcontrol.js"></script>
+		<!-- scripts js -->
+		<script src="../assets/js/scripts.js?v=202611282319"></script>
+		<script src="../assets/js/incus.js?v=202611282319"></script>
+	</body>
+</html>

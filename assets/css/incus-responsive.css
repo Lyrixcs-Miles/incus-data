@@ -1,0 +1,302 @@
+/* =====================================================================
+   Incus Data – responsive + UX layer (loaded after incus.css)
+   Breakpoints follow Bootstrap: 1400 / 1200 / 992 / 768 / 576
+   ===================================================================== */
+
+/* ---------- accessibility ---------- */
+.skip_link {
+	position: absolute; left: -9999px; top: 10px; z-index: 10000;
+	background: var(--incus-navy); color: #fff; padding: 10px 18px; border-radius: 4px;
+}
+.skip_link:focus { left: 10px; color: #fff; }
+a:focus-visible, button:focus-visible, .btn_one:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+	outline: 3px solid rgba(0, 0, 102, .45); outline-offset: 2px;
+}
+html { scroll-padding-top: 100px; }
+img { max-width: 100%; height: auto; }
+main { display: block; }
+
+/* ---------- header / navigation ---------- */
+/* dropdowns: white panel with a readable hover state */
+#navigation #main-menu ul li ul,
+#navigation #main-menu ul li ul li ul {
+	background: #fff; border-top: 3px solid var(--incus-red); padding: 8px 0; width: 250px; left: -20px;
+	box-shadow: 0 18px 40px rgba(0, 0, 60, .12);
+}
+#navigation #main-menu ul li ul li a,
+#navigation.navbar-fixed #main-menu ul li li a {
+	color: var(--incus-navy); font-size: 15px; font-weight: 500; line-height: 22px; padding: 9px 20px; text-transform: none;
+}
+#navigation #main-menu ul li ul li a:hover { background: #fbeaea; color: var(--incus-red); }
+#main-menu ul li a { font-size: 15px; letter-spacing: .3px; }
+
+/* keep the sticky header on small screens (the template hid it, which also hid the menu button) */
+@media only screen and (max-width: 960px) {
+	#navigation.navbar-fixed { display: block; }
+}
+@media only screen and (max-width: 1300px) {
+	#main-menu ul li { padding: 0 9px; }
+	#navigation #main-menu .menu-item-has-children { margin-right: 12px; }
+	#main-menu ul li a { font-size: 14px; }
+}
+@media only screen and (max-width: 1199px) {
+	.site-navigation .col-60 { width: 78%; justify-content: flex-end; }
+	.site-navigation .col-20:first-child { width: 22%; }
+}
+@media only screen and (max-width: 991px) {
+	#navigation { padding: 16px 20px; }
+	.site-navigation .col-20:first-child { width: 70%; }
+	/* the menu button is position:fixed (plugin CSS): pin it inside the header bar */
+	#sm_menu_ham { position: fixed !important; top: 30px !important; right: 22px !important; z-index: 1001; }
+	.site-logo { width: 170px; }
+}
+#sm_menu_ham span, #sm_menu_ham.open span { background-color: var(--incus-navy); }
+
+/* ---------- section rhythm ---------- */
+@media only screen and (max-width: 991px) {
+	.section-padding { padding: 60px 0; }
+	.section-title { margin-bottom: 40px; }
+	.section-title h2 { font-size: 32px; line-height: 42px; }
+	.section-top { padding-top: 70px; padding-bottom: 60px; }
+}
+@media only screen and (max-width: 575px) {
+	.section-padding { padding: 48px 0; }
+	.section-title h2 { font-size: 27px; line-height: 36px; }
+	.section-title p br, .section-title h2 br { display: none; }
+	.section-top { padding-top: 50px; padding-bottom: 44px; }
+	.section-top-title h1 { font-size: 26px; line-height: 34px; }
+	.container { padding-left: 18px; padding-right: 18px; }
+}
+.section-top { padding-top: 95px; padding-bottom: 85px; }
+@media only screen and (max-width: 991px) { .section-top { padding-top: 70px; padding-bottom: 60px; } }
+@media only screen and (max-width: 575px) { .section-top { padding-top: 50px; padding-bottom: 44px; } }
+.bc_sep { margin: 0 8px; opacity: .6; }
+.section-top-title ul { padding: 0; margin: 0; }
+.section-top-title ul li a { text-decoration: none !important; }
+.section-top-title ul li a:hover { text-decoration: underline !important; }
+.section-top-title [aria-current] { color: #fff; }
+
+/* ---------- hero ---------- */
+.incus_hero.hb_height { height: auto; min-height: 0; padding: 70px 0 80px; }
+.incus_hero > .container > .row { align-items: center; }
+.incus_hero .hero-text h1 { padding-top: 0 !important; }   /* template pushed the heading down 150-250px */
+.incus_hero .hero-text p { width: 100%; max-width: 560px; }
+@media only screen and (max-width: 991px) { .incus_hero .hero-text p { margin-left: auto; margin-right: auto; } }
+
+/* home section heading + "view all" button */
+@media only screen and (max-width: 991px) {
+	.home_course .section-title { margin-bottom: 18px; }
+	.cour_btn { float: none; margin: 0 0 30px; }
+}
+@media only screen and (max-width: 767px) {
+	.home_course .section-title, .cour_btn { text-align: center; }
+}
+
+/* counters: icon above text on phones */
+@media only screen and (max-width: 575px) {
+	.count_area .single-counter { text-align: center; padding: 18px 10px; border-radius: 14px; }
+	.count_area .single-counter span { float: none; display: inline-block; margin: 0 0 8px; }
+}
+.incus_hero .hero-text.ht_top { margin-top: 0; padding-top: 0; }
+.incus_hero .hero-text-img { margin-top: 0; }
+@media only screen and (max-width: 1199px) {
+	.incus_hero .hero-text h1 { font-size: 44px; line-height: 56px; }
+}
+@media only screen and (max-width: 991px) {
+	.incus_hero.hb_height { min-height: 0; padding: 45px 0 50px; text-align: center; }
+	.incus_hero .hero-text.ht_top { margin-top: 20px; }
+	.incus_hero .hero-text-img { margin-top: 40px; }
+	.incus_hero .hero-text-img img { display: inline-block; max-width: 340px; }
+	.incus_hero .home_ps { display: none; }
+}
+@media only screen and (max-width: 575px) {
+	.incus_hero .hero-text h1 { font-size: 31px; line-height: 41px; }
+	.incus_hero .hero-text p { font-size: 17px; line-height: 27px; margin: 18px 0 26px; }
+	.hero_btns .btn_one { display: block; width: 100%; margin: 0 0 12px; text-align: center; }
+	.incus_hero .hero-text-img img { max-width: 260px; }
+}
+
+/* counters */
+.count_area .single-counter { margin-bottom: 20px; }
+.single-counter p { line-height: 22px; }
+@media only screen and (max-width: 767px) {
+	.count_area .col-sm-6 { width: 50%; }
+	.single-counter h2 { font-size: 30px; }
+	.single-counter p { font-size: 14px; }
+}
+
+/* equal-height columns for card rows */
+.top_cat__area .row > [class*="col-"], .home_course .row > [class*="col-"], .blog_area .row > [class*="col-"],
+#testi-grid > [class*="col-"], .incus_page .row > .col-lg-4 { display: flex; }
+.single_tp, .single_course, .single_blog { width: 100%; }
+.single_tp { margin-bottom: 30px; }
+
+/* about / promo blocks: image above text on tablets and phones */
+@media only screen and (max-width: 991px) {
+	.ab_area .ab_img { margin-bottom: 35px; text-align: center; }
+	.ab_content h2 { font-size: 30px; line-height: 40px; }
+	.ab_img img { max-height: 360px; width: auto; }
+	.ab_area .row.promo_row { flex-direction: column-reverse; }
+}
+
+/* ---------- cards: equal heights, price pinned to the bottom ---------- */
+.single_course { display: flex; flex-direction: column; }
+.single_course .price { margin-top: auto; }
+.single_course > p { margin-bottom: 4px; }
+.course_thumb b { font-size: clamp(32px, 4vw, 46px); }
+.single_blog { display: flex; flex-direction: column; }
+.single_blog .content_box { flex: 1; display: flex; flex-direction: column; }
+.single_blog .content_box .btn_one { margin-top: auto; align-self: flex-start; }
+.single_blog .content_box h2 { margin-bottom: 20px; }
+@media only screen and (max-width: 575px) {
+	.course_thumb { height: 140px; }
+	.single_course h4 a { font-size: 20px; line-height: 28px; }
+}
+
+/* category chips */
+@media only screen and (max-width: 767px) {
+	.cat_list ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; }
+	.cat_list li { margin: 0; }
+	.cat_list ul li a { padding: 6px 14px 6px 6px; font-size: 14px; }
+	.cat_icon { min-width: 36px; height: 36px; font-size: 11px; }
+	.cat_jump ul { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+	.cat_jump li { flex: 0 0 auto; }
+	.course_cat_block .section-title h2 { font-size: 26px; }
+	.cat_more { margin-bottom: 20px; }
+}
+
+/* clients */
+@media only screen and (max-width: 991px) {
+	.partner_title { margin-bottom: 25px; text-align: center; }
+	.client_names { justify-content: center; }
+}
+@media only screen and (max-width: 575px) { .client_names li { font-size: 13px; padding: 5px 12px; } }
+
+/* team */
+.our-team { width: 100%; margin-bottom: 30px; }
+.team_area .row > [class*="col-"] { display: flex; }
+@media only screen and (max-width: 575px) {
+	.team_area .col-sm-6 { width: 50%; }
+	.team-prof h3 { font-size: 17px; }
+	.team-prof span { font-size: 13px; line-height: 18px; display: block; }
+}
+
+/* testimonials */
+@media only screen and (max-width: 991px) {
+	.testi_side { margin-bottom: 30px; padding: 32px 28px; }
+	.testi_side .testi_big { font-size: 60px; line-height: 60px; }
+}
+.testimonial .testimonial_content p { font-size: 17px; line-height: 28px; }
+
+/* CTA band */
+@media only screen and (max-width: 991px) {
+	.incus_cta { text-align: center; padding: 45px 0; }
+	.incus_cta h2 { font-size: 25px; line-height: 34px; }
+	.incus_cta .btn_outline { margin-left: 6px; }
+}
+@media only screen and (max-width: 420px) {
+	.incus_cta .btn_one { display: block; margin: 10px 0 0 !important; }
+}
+
+/* ---------- content pages ---------- */
+@media only screen and (max-width: 575px) {
+	.incus-content { font-size: 16px; line-height: 27px; }
+	.incus-content h2 { font-size: 24px; line-height: 32px; margin-top: 32px; }
+	.incus-content h3 { font-size: 20px; line-height: 28px; }
+	.incus-content pre { font-size: 13px; padding: 14px; }
+}
+.table-responsive { margin-bottom: 30px; border-radius: 6px; }
+.table-responsive .incus-table { margin-bottom: 0; min-width: 640px; }
+.incus-table td:first-child { min-width: 190px; }
+.incus-content .accordion-button { line-height: 26px; }
+@media only screen and (max-width: 575px) { .incus-content .accordion-button { font-size: 15.5px; padding: 14px 16px; } }
+
+/* ---------- course detail ---------- */
+.course-details-content .nav-tabs { border-bottom: 2px solid var(--incus-line); gap: 4px; }
+.course-details-content .nav-tabs .nav-link { border-radius: 6px 6px 0 0; }
+@media only screen and (max-width: 767px) {
+	.course-details-content .nav-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.course-details-content .nav-tabs li { flex: 0 0 auto; }
+	.course-details-content .nav-tabs .nav-link { padding: 10px 14px; font-size: 14px; white-space: nowrap; }
+	.course-details-content .tab-content .overview { padding: 22px 18px; }
+}
+@media only screen and (max-width: 991px) {
+	.our_event .col-lg-4 { margin-top: 30px; }
+}
+/* sticky booking bar on phones and tablets (course pages) */
+.mobile_book_bar { display: none; }
+@media only screen and (max-width: 991px) {
+	.mobile_book_bar {
+		display: flex; align-items: center; justify-content: space-between; gap: 12px;
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 998; padding: 10px 18px;
+		background: #fff; box-shadow: 0 -6px 24px rgba(0, 0, 60, .12); border-top: 1px solid var(--incus-line);
+	}
+	.mobile_book_bar b { display: block; color: var(--incus-navy); font-size: 18px; line-height: 22px; }
+	.mobile_book_bar small { color: var(--incus-grey); font-size: 12.5px; }
+	.mobile_book_bar .btn_one { padding: 11px 22px; white-space: nowrap; }
+	body.has_book_bar { padding-bottom: 72px; }
+	body.has_book_bar .wa_float { bottom: 86px; }
+	body.has_book_bar .scrollup { bottom: 150px !important; }
+}
+
+/* ---------- blog ---------- */
+@media only screen and (max-width: 991px) {
+	.blog-page .col-lg-4 { margin-top: 40px; }
+}
+@media only screen and (max-width: 575px) {
+	.post_nav { flex-direction: column; }
+	.post_nav .col-6 { width: 100%; text-align: left !important; margin-bottom: 14px; }
+	.incus_pagination .page-link { padding: 6px 10px; font-size: 14px; }
+}
+.share_sp ul { padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.share_sp ul li { margin: 0; }
+
+/* ---------- people ---------- */
+@media only screen and (max-width: 767px) {
+	.people_row { text-align: center; padding: 28px 0; }
+	.people_img { max-width: 170px; }
+	.people_text { text-align: left; }
+	.people_text h3, .people_role { text-align: center; }
+}
+
+/* ---------- contact ---------- */
+@media only screen and (max-width: 991px) {
+	.address_area .row > div { margin-bottom: 16px; }
+	.contact_area .col-lg-5 { margin-top: 35px; }
+	.map iframe { min-height: 320px; }
+}
+.contact .form-control { padding: 12px 14px; border-radius: 6px; }
+.contact label { font-weight: 500; margin-bottom: 6px; color: var(--incus-navy); }
+.contact .form-group { margin-bottom: 18px; }
+
+/* ---------- footer ---------- */
+@media only screen and (max-width: 991px) {
+	.footer .col-lg-2, .footer .col-lg-3 { margin-bottom: 10px; }
+}
+@media only screen and (max-width: 575px) {
+	.footer .col-sm-6 { width: 50%; }
+	.footer .col-sm-6:first-child, .footer .col-sm-6:last-child { width: 100%; }
+	.foot_copy p { font-size: 13px; padding: 0 15px; }
+}
+
+/* ---------- floating WhatsApp ---------- */
+.wa_float {
+	position: fixed; left: 20px; bottom: 22px; z-index: 997; width: 54px; height: 54px; border-radius: 50%;
+	display: flex; align-items: center; justify-content: center; background: #25d366; color: #fff; font-size: 28px;
+	box-shadow: 0 8px 22px rgba(0, 0, 0, .2); transition: transform .2s;
+}
+.wa_float:hover { color: #fff; transform: scale(1.07); }
+@media only screen and (max-width: 575px) { .wa_float { width: 48px; height: 48px; font-size: 25px; left: 14px; bottom: 16px; } }
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+	.wow { visibility: visible !important; }
+}
+
+/* hide scrollbars on swipeable rows (tabs, category chips) */
+.course-details-content .nav-tabs, .cat_jump ul { scrollbar-width: none; }
+.course-details-content .nav-tabs::-webkit-scrollbar, .cat_jump ul::-webkit-scrollbar { display: none; }
+
+/* keep the copyright line clear of the floating WhatsApp / back-to-top buttons */
+@media only screen and (max-width: 767px) { .foot_copy { padding-bottom: 84px; } }
