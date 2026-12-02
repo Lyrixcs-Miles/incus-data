@@ -13,8 +13,30 @@
 		document.querySelectorAll('.incus-content, .overview').forEach(function (box) {
 			['.c_section', '.c_module'].forEach(function (sel) {
 				var items = box.querySelectorAll(':scope ' + sel);
-				items.forEach(function (d, i) { if (i > 0) d.removeAttribute('open'); });
+				var phone = window.matchMedia('(max-width: 575px)').matches;
+				items.forEach(function (d, i) { if (i > 0 || phone) d.removeAttribute('open'); });
 			});
+		});
+	}
+	// Phones: long intros show their first paragraph; the rest sits behind "Read more".
+	if (window.matchMedia('(max-width: 575px)').matches) {
+		document.querySelectorAll('.incus-content:not(.arti_content), .overview').forEach(function (box) {
+			var paras = [];
+			for (var el = box.firstElementChild; el && el.tagName !== 'DETAILS'; el = el.nextElementSibling) {
+				if (el.tagName === 'P' && !el.querySelector('.btn_one') && el.textContent.trim()) paras.push(el);
+			}
+			var extra = paras.slice(1);
+			if (!extra.length) return;
+			extra.forEach(function (p) { p.classList.add('m_more_hidden'); });
+			var btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'm_more_btn';
+			btn.textContent = 'Read more';
+			btn.addEventListener('click', function () {
+				extra.forEach(function (p) { p.classList.remove('m_more_hidden'); });
+				btn.remove();
+			});
+			paras[0].after(btn);
 		});
 	}
 	// Course list: highlight the category you are looking at in the sidebar / swipe bar

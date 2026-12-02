@@ -14,6 +14,7 @@ _build/site_data.py. Everything else comes from the reference scrape.
 import html as H
 import json
 import os
+import posixpath
 import re
 import shutil
 import sys
@@ -78,7 +79,9 @@ def link_for(url, current):
     """Rewrite any URL found in content to a local relative link where possible."""
     if not url:
         return url
-    url = url.strip()
+    url = url.strip().lstrip("(")
+    if re.fullmatch(r"(www\.)?[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.(com|org|net|io|co\.za|gov|edu)(/\S*)?", url):
+        url = "https://" + url   # bare domain typed without a scheme
     if url.startswith(("mailto:", "tel:", "#", "javascript:", "data:")):
         return url
     if url.startswith("//"):
@@ -1781,7 +1784,7 @@ def build_home(C):
     team = "".join(f"""
 					<div class="col-lg-3 col-sm-6 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.1s" data-wow-offset="0">
 						<div class="our-team">
-							<div class="team-content"><a href="about/people.html"><img src="{p['img']}" alt="{H.escape(p['name'])}" loading="lazy"></a></div>
+							<div class="team-content"><a href="about/people.html"><img src="{posixpath.normpath(posixpath.join('about', p['img']))}" alt="{H.escape(p['name'])}" loading="lazy"></a></div>
 							<div class="team-prof"><h3>{H.escape(p['name'])}</h3><span>{H.escape(p['role'])}</span></div>
 						</div>
 					</div>""" for p in SD.PEOPLE[:4])
